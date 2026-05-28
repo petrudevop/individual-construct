@@ -1,3 +1,4 @@
+import React from "react";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import {
   Outlet,
@@ -196,7 +197,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function BodyTracking() {
   const { tracking } = Route.useLoaderData() as { tracking: TrackingData };
-  if (!tracking) return null;
+  // Client-only — prevents hydration mismatch (React error #418)
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => { setMounted(true); }, []);
+  if (!mounted || !tracking) return null;
   return (
     <>
       {tracking.gtm_id && (
