@@ -159,13 +159,17 @@ export const deleteGalleryItem = createServerFn({ method: "POST" })
     await assertAdmin(context.userId);
     await query(`DELETE FROM gallery WHERE id = $1`, [data.id]);
 
-    if (data.image_path && data.image_path.includes("/uploads/")) {
+    if (data.image_path && (data.image_path.includes("/media/") || data.image_path.includes("/uploads/"))) {
       try {
-        const idx = data.image_path.indexOf("/uploads/");
-        const relative = data.image_path.slice(idx + 1); // "uploads/..."
+        const marker = data.image_path.includes("/media/") ? "/media/" : "/uploads/";
+        const idx = data.image_path.indexOf(marker);
+        const relative = data.image_path.slice(idx + 1);
         const bundleDir2 = path.dirname(fileURLToPath(import.meta.url));
         const appRoot2 = path.resolve(bundleDir2, "../../../");
-        const abs = path.join(appRoot2, "dist", "client", relative);
+        // Support both old /uploads/ and new /media/ paths
+        const abs = data.image_path.includes("/media/")
+          ? path.join(appRoot2, relative)
+          : path.join(appRoot2, "dist", "client", relative);
         await unlink(abs);
       } catch {
         // file may not exist — ignore
@@ -256,12 +260,12 @@ export const createImageUploadUrl = createServerFn({ method: "POST" })
       .slice(0, 8) || "jpg";
     const folder = data.folder ?? "gallery";
     const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-    const relativePath = `uploads/${folder}/${safeName}`;
-    // Use import.meta.url to find app root — process.cwd() may return '/' on Passenger
+    const relativePath = `media/${folder}/${safeName}`;
+    // Save outside dist/ → survives npm run build
     // Bundle is at dist/server/assets/ → go up 3 levels to app root
     const bundleDir = path.dirname(fileURLToPath(import.meta.url));
     const appRoot = path.resolve(bundleDir, "../../../");
-    const absoluteDir = path.join(appRoot, "dist", "client", "uploads", folder);
+    const absoluteDir = path.join(appRoot, "media", folder);
     await mkdir(absoluteDir, { recursive: true });
     const absolutePath = path.join(absoluteDir, safeName);
     const buffer = Buffer.from(data.base64Data, "base64");
