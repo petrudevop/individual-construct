@@ -62,7 +62,29 @@ async function main() {
     );
   }
 
+  const fs = require("node:fs");
+  const MEDIA_DIR = path.join(__dirname, "media");
+  const MIME = { jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", gif:"image/gif", webp:"image/webp", svg:"image/svg+xml", ico:"image/x-icon", pdf:"application/pdf" };
+
   const server = http.createServer(async (req, res) => {
+    // Serve uploaded media files directly — survives npm run build
+    if (req.url && req.url.startsWith("/media/")) {
+      const filePath = path.join(MEDIA_DIR, req.url.slice(7));
+      try {
+        const data = fs.readFileSync(filePath);
+        const ext = path.extname(filePath).slice(1).toLowerCase();
+        res.setHeader("Content-Type", MIME[ext] || "application/octet-stream");
+        res.setHeader("Cache-Control", "public, max-age=2592000"); // 30 zile
+        res.statusCode = 200;
+        res.end(data);
+        return;
+      } catch {
+        res.statusCode = 404;
+        res.end("Not found");
+        return;
+      }
+    }
+
     try {
       const proto =
         ((req.headers["x-forwarded-proto"] || "") + "").split(",")[0].trim() ||
