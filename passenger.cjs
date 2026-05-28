@@ -13,7 +13,46 @@ if (!process.env.DB_NAME)     process.env.DB_NAME     = "admin_indiiual";
 if (!process.env.JWT_SECRET)  process.env.JWT_SECRET  = "0BRuzqQdrLs5e848AU4/z8arOFVGq9NRewmLdpdcu/5wj1OcO+2EqyJdcV1Z6XcH";
 if (!process.env.NODE_ENV)    process.env.NODE_ENV    = "production";
 
+async function runMigrations() {
+  try {
+    const mysql = require("mysql2/promise");
+    const conn = await mysql.createConnection({
+      host: process.env.DB_HOST || "localhost",
+      port: parseInt(process.env.DB_PORT || "3306"),
+      user: process.env.DB_USER || "indiviual",
+      password: process.env.DB_PASSWORD || "Quq032cs0DIx#mlir",
+      database: process.env.DB_NAME || "admin_indiiual",
+    });
+
+    const migrations = [
+      // Tracking columns
+      `ALTER TABLE settings ADD COLUMN IF NOT EXISTS gtm_id VARCHAR(50) DEFAULT NULL`,
+      `ALTER TABLE settings ADD COLUMN IF NOT EXISTS ga4_id VARCHAR(50) DEFAULT NULL`,
+      `ALTER TABLE settings ADD COLUMN IF NOT EXISTS fb_pixel_id VARCHAR(100) DEFAULT NULL`,
+      `ALTER TABLE settings ADD COLUMN IF NOT EXISTS tiktok_pixel_id VARCHAR(100) DEFAULT NULL`,
+      `ALTER TABLE settings ADD COLUMN IF NOT EXISTS custom_head_scripts TEXT DEFAULT NULL`,
+      `ALTER TABLE settings ADD COLUMN IF NOT EXISTS custom_body_scripts TEXT DEFAULT NULL`,
+      `ALTER TABLE settings ADD COLUMN IF NOT EXISTS site_verification_google VARCHAR(200) DEFAULT NULL`,
+      `ALTER TABLE settings ADD COLUMN IF NOT EXISTS site_verification_bing VARCHAR(200) DEFAULT NULL`,
+      // SEO columns
+      `ALTER TABLE seo_pages ADD COLUMN IF NOT EXISTS schema_json TEXT DEFAULT NULL`,
+      `ALTER TABLE seo_pages ADD COLUMN IF NOT EXISTS noindex TINYINT(1) NOT NULL DEFAULT 0`,
+    ];
+
+    for (const sql of migrations) {
+      try { await conn.execute(sql); } catch { /* column already exists */ }
+    }
+
+    await conn.end();
+    console.log("[migrations] OK");
+  } catch (err) {
+    console.error("[migrations] Failed (non-fatal):", err.message);
+  }
+}
+
 async function main() {
+  await runMigrations();
+
   const mod = await import("./dist/server/server.js");
   const app = mod.default;
 
