@@ -13,6 +13,8 @@ import {
   FileText,
   BarChart3,
   Search,
+  Palette,
+  BookOpen,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -29,7 +31,9 @@ type NavItem = {
     | "/admin/gallery"
     | "/admin/users"
     | "/admin/tracking"
-    | "/admin/seo";
+    | "/admin/seo"
+    | "/admin/branding"
+    | "/admin/blog";
   label: string;
   icon: typeof LayoutDashboard;
   exact?: boolean;
@@ -43,6 +47,8 @@ const NAV: NavItem[] = [
   { to: "/admin/services", label: "Servicii", icon: Briefcase },
   { to: "/admin/locations", label: "Zone", icon: MapPin },
   { to: "/admin/users", label: "Admini", icon: UserCog },
+  { to: "/admin/branding", label: "Branding", icon: Palette },
+  { to: "/admin/blog", label: "Blog", icon: BookOpen },
   { to: "/admin/seo", label: "SEO", icon: Search },
   { to: "/admin/tracking", label: "Tracking", icon: BarChart3 },
 ];
