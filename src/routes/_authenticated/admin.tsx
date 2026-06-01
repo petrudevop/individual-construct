@@ -15,6 +15,7 @@ import {
   Search,
   Palette,
   BookOpen,
+  Layout,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -33,7 +34,8 @@ type NavItem = {
     | "/admin/tracking"
     | "/admin/seo"
     | "/admin/branding"
-    | "/admin/blog";
+    | "/admin/blog"
+    | "/admin/pages";
   label: string;
   icon: typeof LayoutDashboard;
   exact?: boolean;
@@ -47,6 +49,7 @@ const NAV: NavItem[] = [
   { to: "/admin/services", label: "Servicii", icon: Briefcase },
   { to: "/admin/locations", label: "Zone", icon: MapPin },
   { to: "/admin/users", label: "Admini", icon: UserCog },
+  { to: "/admin/pages", label: "Pagini", icon: Layout },
   { to: "/admin/branding", label: "Branding", icon: Palette },
   { to: "/admin/blog", label: "Blog", icon: BookOpen },
   { to: "/admin/seo", label: "SEO", icon: Search },
