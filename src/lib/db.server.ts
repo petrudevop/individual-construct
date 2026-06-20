@@ -21,9 +21,9 @@ export function getPool(): mysql.Pool {
     } else {
       const host = process.env.DB_HOST || "localhost";
       const port = parseInt(process.env.DB_PORT || "3306", 10);
-      const user = process.env.DB_USER || "indiviual";
-      const password = process.env.DB_PASSWORD || "Quq032cs0DIx#mlir";
-      const database = process.env.DB_NAME || "admin_indiiual";
+      const user = process.env.DB_USER || "admin_individual";
+      const password = process.env.DB_PASSWORD || "individual*Dev5556";
+      const database = process.env.DB_NAME || "admin_individual";
 
       _pool = mysql.createPool({
         host,
