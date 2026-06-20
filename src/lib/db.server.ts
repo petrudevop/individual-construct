@@ -1,5 +1,36 @@
 // Local MySQL/MariaDB connection pool for Plesk VPS (no Docker, no PostgreSQL)
 import mysql from "mysql2/promise";
+import fs from "node:fs";
+import path from "node:path";
+
+// Load and parse .env file to make sure correct DB credentials are used,
+// overriding any stale env variables set in Plesk or Passenger.
+try {
+  const envPath = path.join(process.cwd(), ".env");
+  if (fs.existsSync(envPath)) {
+    const envContent = fs.readFileSync(envPath, "utf-8");
+    for (const line of envContent.split("\n")) {
+      const trimmed = line.trim();
+      if (trimmed && !trimmed.startsWith("#")) {
+        const idx = trimmed.indexOf("=");
+        if (idx !== -1) {
+          const key = trimmed.slice(0, idx).trim();
+          let value = trimmed.slice(idx + 1).trim();
+          if (value.startsWith('"') && value.endsWith('"')) {
+            value = value.slice(1, -1);
+          } else if (value.startsWith("'") && value.endsWith("'")) {
+            value = value.slice(1, -1);
+          }
+          if (key) {
+            process.env[key] = value;
+          }
+        }
+      }
+    }
+  }
+} catch (err) {
+  // Ignore error
+}
 
 let _pool: mysql.Pool | undefined;
 

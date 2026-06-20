@@ -3,8 +3,39 @@
 const http = require("node:http");
 const { Readable } = require("node:stream");
 const path = require("node:path");
+const fs = require("node:fs");
 
-// Setează valorile DB direct — fallback garantat dacă Passenger nu transmite env vars
+// Load and parse .env file to make sure correct DB credentials are used,
+// overriding any stale env variables set in Plesk or Passenger.
+try {
+  const envPath = path.join(__dirname, ".env");
+  if (fs.existsSync(envPath)) {
+    const envContent = fs.readFileSync(envPath, "utf-8");
+    for (const line of envContent.split("\n")) {
+      const trimmed = line.trim();
+      if (trimmed && !trimmed.startsWith("#")) {
+        const idx = trimmed.indexOf("=");
+        if (idx !== -1) {
+          const key = trimmed.slice(0, idx).trim();
+          let value = trimmed.slice(idx + 1).trim();
+          if (value.startsWith('"') && value.endsWith('"')) {
+            value = value.slice(1, -1);
+          } else if (value.startsWith("'") && value.endsWith("'")) {
+            value = value.slice(1, -1);
+          }
+          if (key) {
+            process.env[key] = value;
+          }
+        }
+      }
+    }
+    console.log("[server] Loaded environment variables from .env");
+  }
+} catch (err) {
+  console.error("[server] Failed to load .env file:", err.message);
+}
+
+// Setează valorile DB direct — fallback garantat dacă Passenger nu transmite env vars și nu există .env
 if (!process.env.DB_HOST)     process.env.DB_HOST     = "localhost";
 if (!process.env.DB_PORT)     process.env.DB_PORT     = "3306";
 if (!process.env.DB_USER)     process.env.DB_USER     = "admin_individual";
@@ -17,13 +48,19 @@ if (!process.env.NODE_ENV)    process.env.NODE_ENV    = "production";
 async function runMigrations() {
   try {
     const mysql = require("mysql2/promise");
-    const conn = await mysql.createConnection({
-      host: process.env.DB_HOST || "localhost",
-      port: parseInt(process.env.DB_PORT || "3306"),
-      user: process.env.DB_USER || "indiviual",
-      password: process.env.DB_PASSWORD || "Quq032cs0DIx#mlir",
-      database: process.env.DB_NAME || "admin_indiiual",
-    });
+    
+    let conn;
+    if (process.env.DATABASE_URL) {
+      conn = await mysql.createConnection(process.env.DATABASE_URL);
+    } else {
+      conn = await mysql.createConnection({
+        host: process.env.DB_HOST || "localhost",
+        port: parseInt(process.env.DB_PORT || "3306"),
+        user: process.env.DB_USER || "admin_individual",
+        password: process.env.DB_PASSWORD || "individual*Dev5556",
+        database: process.env.DB_NAME || "admin_individual",
+      });
+    }
 
     const migrations = [
       // Tracking columns

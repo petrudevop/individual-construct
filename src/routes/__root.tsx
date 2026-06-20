@@ -116,29 +116,6 @@ export const Route = createRootRouteWithContext<{ queryClient: typeof queryClien
     if (t.site_verification_google) extraMeta.push({ name: "google-site-verification", content: t.site_verification_google });
     if (t.site_verification_bing) extraMeta.push({ name: "msvalidate.01", content: t.site_verification_bing });
     return {
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#0a0a0a" },
-      { title: "Individual Construct — Terasament, săpături și amenajări exterioare în Chișinău" },
-      {
-        name: "description",
-        content:
-          "Individual Construct execută săpături pentru fundații, terasamente, demolări, canalizare, apeduct, pavaje și asfaltare în Chișinău și împrejurimi.",
-      },
-      {
-        property: "og:title",
-        content: "Individual Construct — Terasament, săpături și amenajări exterioare",
-      },
-      {
-        property: "og:description",
-        content:
-          "Săpături, terasamente, demolări, canalizare, pavaje și asfaltare în Chișinău. Utilaje proprii.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Individual Construct" },
-      { property: "og:locale", content: "ro_MD" },
-    ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
