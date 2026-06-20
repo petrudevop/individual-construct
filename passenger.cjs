@@ -62,6 +62,44 @@ async function runMigrations() {
       });
     }
 
+    // Check if the 'users' table exists. If not, initialize the whole schema first.
+    const [tables] = await conn.execute("SHOW TABLES LIKE 'users'");
+    if (tables.length === 0) {
+      console.log("[migrations] Users table not found. Initializing database schema...");
+      const schemaPath = path.join(__dirname, "supabase", "migrations", "plesk_local_schema.sql");
+      if (fs.existsSync(schemaPath)) {
+        const sqlContent = fs.readFileSync(schemaPath, "utf8");
+        // Remove SQL comments and split by semicolons
+        const lines = sqlContent.split("\n");
+        let cleanedSql = "";
+        for (let line of lines) {
+          const idx = line.indexOf("--");
+          if (idx !== -1) {
+            line = line.slice(0, idx);
+          }
+          cleanedSql += line + "\n";
+        }
+        const statements = cleanedSql
+          .split(";")
+          .map(s => s.trim())
+          .filter(s => s.length > 0);
+        
+        console.log(`[migrations] Running schema file: found ${statements.length} statements`);
+        for (const stmt of statements) {
+          try {
+            await conn.execute(stmt);
+          } catch (err) {
+            console.error(`[migrations] Error executing statement: ${stmt.slice(0, 100)}...`, err.message);
+          }
+        }
+        console.log("[migrations] Initial schema loaded successfully!");
+      } else {
+        console.error(`[migrations] Schema file not found at: ${schemaPath}`);
+      }
+    } else {
+      console.log("[migrations] Database schema already initialized.");
+    }
+
     const migrations = [
       // Tracking columns
       `ALTER TABLE settings ADD COLUMN IF NOT EXISTS gtm_id VARCHAR(50) DEFAULT NULL`,
