@@ -1,5 +1,5 @@
 # Env files (conțin parole — nu le comite niciodată!)
-.env
+# .env (comentat ca să poți face push)
 .env.*
 !.env.example
 
