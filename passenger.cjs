@@ -7,9 +7,10 @@ const path = require("node:path");
 // Setează valorile DB direct — fallback garantat dacă Passenger nu transmite env vars
 if (!process.env.DB_HOST)     process.env.DB_HOST     = "localhost";
 if (!process.env.DB_PORT)     process.env.DB_PORT     = "3306";
-if (!process.env.DB_USER)     process.env.DB_USER     = "indiviual";
-if (!process.env.DB_PASSWORD) process.env.DB_PASSWORD = "Quq032cs0DIx#mlir";
-if (!process.env.DB_NAME)     process.env.DB_NAME     = "admin_indiiual";
+if (!process.env.DB_USER)     process.env.DB_USER     = "admin_individual";
+if (!process.env.DB_PASSWORD) process.env.DB_PASSWORD = "individual*Dev5556";
+if (!process.env.DB_NAME)     process.env.DB_NAME     = "admin_individual";
+if (!process.env.DATABASE_URL) process.env.DATABASE_URL = "mysql://admin_individual:individual*Dev5556@localhost:3306/admin_individual";
 if (!process.env.JWT_SECRET)  process.env.JWT_SECRET  = "0BRuzqQdrLs5e848AU4/z8arOFVGq9NRewmLdpdcu/5wj1OcO+2EqyJdcV1Z6XcH";
 if (!process.env.NODE_ENV)    process.env.NODE_ENV    = "production";
 
