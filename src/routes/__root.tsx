@@ -88,14 +88,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 export const Route = createRootRouteWithContext<{ queryClient: typeof queryClient }>()({
   loader: async () => {
     try {
-      const { query } = await import("@/lib/db.server");
-      const { rows } = await query(
-        `SELECT gtm_id, ga4_id, fb_pixel_id, tiktok_pixel_id,
-                custom_head_scripts, custom_body_scripts,
-                site_verification_google, site_verification_bing
-           FROM settings WHERE id = 1 LIMIT 1`,
-      );
-      return { tracking: (rows[0] ?? {}) as TrackingData };
+      const tracking = await getPublicTracking();
+      return { tracking: (tracking ?? {}) as TrackingData };
     } catch {
       return { tracking: {} as TrackingData };
     }

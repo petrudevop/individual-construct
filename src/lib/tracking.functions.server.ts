@@ -7,8 +7,9 @@ import { query } from "./db.server";
 export const getPublicTracking = createServerFn({ method: "GET" }).handler(async () => {
   const { rows } = await query(
     `SELECT gtm_id, ga4_id, fb_pixel_id, tiktok_pixel_id,
-            custom_head_scripts, custom_body_scripts
-       FROM settings WHERE id = 1`,
+            custom_head_scripts, custom_body_scripts,
+            site_verification_google, site_verification_bing
+       FROM settings WHERE id = 1 LIMIT 1`,
   );
   return rows[0] ?? null;
 });
