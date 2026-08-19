@@ -168,17 +168,37 @@ async function main() {
 
   const fs = require("node:fs");
   const MEDIA_DIR = path.join(__dirname, "media");
-  const MIME = { jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", gif:"image/gif", webp:"image/webp", svg:"image/svg+xml", ico:"image/x-icon", pdf:"application/pdf" };
+  const CLIENT_DIR = path.join(__dirname, "dist", "client");
+  const PUBLIC_DIR = path.join(__dirname, "public");
+
+  const MIME = {
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    png: "image/png",
+    gif: "image/gif",
+    webp: "image/webp",
+    svg: "image/svg+xml",
+    ico: "image/x-icon",
+    pdf: "application/pdf",
+    css: "text/css; charset=utf-8",
+    js: "application/javascript; charset=utf-8",
+    mjs: "application/javascript; charset=utf-8",
+    json: "application/json; charset=utf-8",
+    woff2: "font/woff2",
+    woff: "font/woff",
+    ttf: "font/ttf",
+    txt: "text/plain; charset=utf-8",
+  };
 
   const server = http.createServer(async (req, res) => {
-    // Serve uploaded media files directly — survives npm run build
+    // 1. Serve uploaded media files
     if (req.url && req.url.startsWith("/media/")) {
-      const filePath = path.join(MEDIA_DIR, req.url.slice(7));
+      const filePath = path.join(MEDIA_DIR, req.url.slice(7).split("?")[0]);
       try {
         const data = fs.readFileSync(filePath);
         const ext = path.extname(filePath).slice(1).toLowerCase();
         res.setHeader("Content-Type", MIME[ext] || "application/octet-stream");
-        res.setHeader("Cache-Control", "public, max-age=2592000"); // 30 zile
+        res.setHeader("Cache-Control", "public, max-age=2592000"); // 30 days
         res.statusCode = 200;
         res.end(data);
         return;
@@ -186,6 +206,45 @@ async function main() {
         res.statusCode = 404;
         res.end("Not found");
         return;
+      }
+    }
+
+    // 2. Serve static assets (dist/client and public)
+    const reqPath = (req.url || "/").split("?")[0];
+    const isStaticAsset =
+      reqPath.startsWith("/assets/") ||
+      reqPath === "/favicon.ico" ||
+      reqPath === "/robots.txt" ||
+      reqPath === "/llms.txt" ||
+      /\.(css|js|mjs|jpg|jpeg|png|gif|webp|svg|ico|pdf|woff2|woff|ttf|txt)$/i.test(reqPath);
+
+    if (isStaticAsset) {
+      const clientFilePath = path.join(CLIENT_DIR, reqPath);
+      const publicFilePath = path.join(PUBLIC_DIR, reqPath);
+      let targetPath = null;
+
+      if (fs.existsSync(clientFilePath) && fs.statSync(clientFilePath).isFile()) {
+        targetPath = clientFilePath;
+      } else if (fs.existsSync(publicFilePath) && fs.statSync(publicFilePath).isFile()) {
+        targetPath = publicFilePath;
+      }
+
+      if (targetPath) {
+        try {
+          const data = fs.readFileSync(targetPath);
+          const ext = path.extname(targetPath).slice(1).toLowerCase();
+          res.setHeader("Content-Type", MIME[ext] || "application/octet-stream");
+          if (reqPath.startsWith("/assets/")) {
+            res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+          } else {
+            res.setHeader("Cache-Control", "public, max-age=86400");
+          }
+          res.statusCode = 200;
+          res.end(data);
+          return;
+        } catch {
+          // Fall through
+        }
       }
     }
 
