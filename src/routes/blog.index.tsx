@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getPublicBlogPosts } from "@/lib/blog.functions.server";
 import { Clock, ArrowRight } from "lucide-react";
+import { Navbar } from "@/components/Navbar";
 
 export const Route = createFileRoute("/blog/")({
   head: () => ({
@@ -21,7 +22,8 @@ function BlogIndex() {
 
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-20">
+      <Navbar variant="solid" />
+      <div className="mx-auto max-w-7xl px-6 pt-28 pb-20">
         <div className="mb-14">
           <p className="eyebrow">— Blog</p>
           <h1 className="mt-3 text-5xl font-display">Articole & Sfaturi</h1>

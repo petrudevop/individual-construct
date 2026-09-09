@@ -14,6 +14,7 @@ import srvAsfaltare from "@/assets/srv-asfaltare.jpg";
 import { FloatingCallButton } from "@/components/FloatingCallButton";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { StoriesCarousel } from "@/components/StoriesCarousel";
+import { Navbar } from "@/components/Navbar";
 import { track } from "@/lib/track";
 import { useSiteContent } from "@/lib/use-site-content";
 
@@ -358,7 +359,7 @@ const packages: Package[] = [
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Nav />
+      <Navbar variant="hero" />
       <Hero />
       <Intro />
       <StoriesCarousel />
@@ -375,151 +376,6 @@ function Index() {
       <Footer />
       <FloatingCallButton />
     </div>
-  );
-}
-
-function Nav() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
-
-  const navLinks = [
-    { href: "#media", label: "Media" },
-    { href: "/servicii", label: "Servicii" },
-    { href: "#lucrari", label: "Lucrări" },
-    { href: "/despre", label: "Despre" },
-    { href: "#contact", label: "Contact" },
-  ];
-
-  return (
-    <header className="absolute inset-x-0 top-0 z-20">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 text-[var(--hero-fg)] sm:px-6 sm:py-5">
-        {/* Logo */}
-        <a
-          href="#"
-          className="flex items-center gap-1.5 shrink-0"
-          aria-label="Individual Construct — acasă"
-        >
-          <span className="font-display text-lg font-semibold tracking-tight sm:text-2xl">
-            Individual<span style={{ color: "var(--accent)" }}>·</span>Construct
-          </span>
-        </a>
-
-        {/* Desktop nav */}
-        <nav className="hidden items-center gap-5 text-sm lg:gap-7 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => track("nav_click", { section: link.label })}
-              className="opacity-80 transition hover:opacity-100 whitespace-nowrap font-medium"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Right actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Primary CTA: phone */}
-          <a
-            href={`tel:${PHONE_E164}`}
-            onClick={() => track("cta_call_navbar", { phone: PHONE_E164 })}
-            data-gtm-event="cta_call_navbar"
-            aria-label={`Sună acum la ${PHONE_DISPLAY}`}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3 py-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[var(--accent-foreground)] transition hover:opacity-90 sm:px-4 sm:py-2.5 shadow-sm"
-          >
-            <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" strokeWidth={2.2} aria-hidden />
-            <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
-            <span className="sm:hidden">{PHONE_DISPLAY}</span>
-          </a>
-
-          {/* Secondary CTA: desktop */}
-          <a
-            href="#contact"
-            onClick={() => track("cta_form_open", { source: "navbar" })}
-            className="hidden rounded-full border border-[var(--hero-fg)]/30 px-4 py-2.5 text-xs font-medium uppercase tracking-wider transition hover:bg-[var(--hero-fg)]/10 md:inline-flex"
-          >
-            Solicită ofertă
-          </a>
-
-          {/* Burger: mobile only */}
-          <button
-            type="button"
-            aria-label={menuOpen ? "Închide meniul" : "Deschide meniul"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((o) => !o)}
-            className="inline-flex items-center justify-center rounded-lg p-2 text-[var(--hero-fg)] transition hover:bg-[var(--hero-fg)]/15 md:hidden"
-          >
-            {menuOpen ? (
-              <X className="h-5 w-5" strokeWidth={2.2} />
-            ) : (
-              <Menu className="h-5 w-5" strokeWidth={2.2} />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile overlay menu */}
-      {menuOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-[var(--hero-bg)]/98 backdrop-blur-md text-[var(--hero-fg)] md:hidden">
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-            <a
-              href="#"
-              className="flex items-center gap-2"
-              aria-label="Individual Construct — acasă"
-            >
-              <span className="font-display text-xl font-medium tracking-tight text-[var(--hero-fg)]">
-                Individual<span style={{ color: "var(--accent)" }}>·</span>Construct
-              </span>
-            </a>
-            <button
-              type="button"
-              aria-label="Închide meniul"
-              onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center justify-center rounded-lg p-2 text-[var(--hero-fg)] transition hover:bg-[var(--hero-fg)]/10"
-            >
-              <X className="h-6 w-6" strokeWidth={2.2} />
-            </button>
-          </div>
-          <nav className="flex flex-1 flex-col items-center justify-center gap-6 px-6">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => {
-                  track("nav_click", { section: link.label });
-                  setMenuOpen(false);
-                }}
-                className="font-display text-2xl text-[var(--hero-fg)] opacity-90 transition hover:opacity-100 hover:text-[var(--accent)]"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              onClick={() => {
-                track("cta_form_open", { source: "navbar_mobile" });
-                setMenuOpen(false);
-              }}
-              className="mt-3 inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-foreground)] transition hover:opacity-90"
-            >
-              Solicită ofertă
-              <span aria-hidden>→</span>
-            </a>
-          </nav>
-        </div>
-      )}
-    </header>
   );
 }
 

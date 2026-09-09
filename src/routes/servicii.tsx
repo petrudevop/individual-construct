@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Phone, ArrowRight, CheckCircle2, Sparkles, ChevronRight, ShieldCheck, Wrench, Clock } from "lucide-react";
 import { FloatingCallButton } from "@/components/FloatingCallButton";
+import { Navbar } from "@/components/Navbar";
 import { useSiteContent } from "@/lib/use-site-content";
 import { safeHref } from "@/lib/safe-url";
 
@@ -150,41 +151,10 @@ function ServiciiPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Header Bar */}
-      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 sm:py-4">
-          <Link to="/" className="flex items-center gap-1.5 shrink-0" aria-label="Acasă">
-            <span className="font-display text-lg font-semibold tracking-tight sm:text-2xl text-foreground">
-              Individual<span style={{ color: "var(--accent)" }}>·</span>Construct
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-4 sm:gap-6 text-sm font-medium">
-            <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors hidden sm:inline">
-              Acasă
-            </Link>
-            <Link to="/#media" className="text-muted-foreground hover:text-foreground transition-colors">
-              Media
-            </Link>
-            <Link to="/#lucrari" className="text-muted-foreground hover:text-foreground transition-colors">
-              Lucrări
-            </Link>
-            <Link to="/#contact" className="text-muted-foreground hover:text-foreground transition-colors">
-              Contact
-            </Link>
-            <a
-              href={`tel:${PHONE_E164}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-foreground)] transition hover:opacity-90 sm:px-4 sm:py-2 shadow-sm"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              <span>{PHONE_DISPLAY}</span>
-            </a>
-          </div>
-        </div>
-      </header>
+      <Navbar variant="solid" />
 
       {/* Hero Section */}
-      <section className="relative border-b border-border bg-card/60 py-14 sm:py-20 overflow-hidden">
+      <section className="relative border-b border-border bg-card/60 pt-24 pb-14 sm:pt-28 sm:pb-20 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4">

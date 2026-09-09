@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getPublicBlogPost } from "@/lib/blog.functions.server";
 import { Clock, ArrowLeft, Tag } from "lucide-react";
+import { Navbar } from "@/components/Navbar";
 
 export const Route = createFileRoute("/blog/$slug")({
   component: BlogPost,
@@ -23,11 +24,14 @@ function BlogPost() {
 
   return (
     <div className="min-h-screen bg-background">
-      {p.featured_image && (
-        <div className="h-[50vh] overflow-hidden">
-          <img src={p.featured_image} alt={p.title} className="h-full w-full object-cover" />
-        </div>
-      )}
+      <Navbar variant="solid" />
+      <div className="pt-16">
+        {p.featured_image && (
+          <div className="h-[50vh] overflow-hidden">
+            <img src={p.featured_image} alt={p.title} className="h-full w-full object-cover" />
+          </div>
+        )}
+      </div>
 
       <div className="mx-auto max-w-3xl px-6 py-14">
         <Link to="/blog" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">

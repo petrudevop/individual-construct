@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getPublicPage } from "@/lib/pages.functions.server";
 import { FloatingCallButton } from "@/components/FloatingCallButton";
+import { Navbar } from "@/components/Navbar";
 
 export const Route = createFileRoute("/$slug")({
   component: DynamicPage,
@@ -46,25 +47,16 @@ function DynamicPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header simplu pentru pagini default */}
-      {!isMinimal && !isLanding && (
-        <header className="border-b border-border bg-background/95 backdrop-blur sticky top-0 z-20">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-            <Link to="/" className="font-display text-xl font-bold tracking-tight text-foreground">
-              Individual<span style={{ color: "var(--accent)" }}>·</span>Construct
-            </Link>
-            <Link to="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              ← Înapoi la site
-            </Link>
-          </div>
-        </header>
-      )}
+      {!isMinimal && !isLanding && <Navbar variant="solid" />}
 
       {/* Hero image */}
-      {p.featured_image && (
-        <div className="h-64 overflow-hidden md:h-80">
-          <img src={p.featured_image} alt={p.title} className="h-full w-full object-cover" />
-        </div>
-      )}
+      <div className={!isMinimal && !isLanding ? "pt-16" : ""}>
+        {p.featured_image && (
+          <div className="h-64 overflow-hidden md:h-80">
+            <img src={p.featured_image} alt={p.title} className="h-full w-full object-cover" />
+          </div>
+        )}
+      </div>
 
       {/* Content */}
       <main className={`mx-auto px-6 py-16 ${isMinimal ? "max-w-2xl" : "max-w-4xl"}`}>
