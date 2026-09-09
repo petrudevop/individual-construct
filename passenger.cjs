@@ -180,6 +180,8 @@ async function main() {
     svg: "image/svg+xml",
     ico: "image/x-icon",
     pdf: "application/pdf",
+    mp4: "video/mp4",
+    webm: "video/webm",
     css: "text/css; charset=utf-8",
     js: "application/javascript; charset=utf-8",
     mjs: "application/javascript; charset=utf-8",
@@ -191,22 +193,29 @@ async function main() {
   };
 
   const server = http.createServer(async (req, res) => {
-    // 1. Serve uploaded media files
+    // 1. Serve uploaded media files & static media
     if (req.url && req.url.startsWith("/media/")) {
-      const filePath = path.join(MEDIA_DIR, req.url.slice(7).split("?")[0]);
-      try {
-        const data = fs.readFileSync(filePath);
-        const ext = path.extname(filePath).slice(1).toLowerCase();
-        res.setHeader("Content-Type", MIME[ext] || "application/octet-stream");
-        res.setHeader("Cache-Control", "public, max-age=2592000"); // 30 days
-        res.statusCode = 200;
-        res.end(data);
-        return;
-      } catch {
-        res.statusCode = 404;
-        res.end("Not found");
-        return;
+      const relPath = req.url.slice(7).split("?")[0];
+      const filePathRoot = path.join(MEDIA_DIR, relPath);
+      const filePathPublic = path.join(PUBLIC_DIR, "media", relPath);
+      const targetPath = fs.existsSync(filePathRoot) ? filePathRoot : (fs.existsSync(filePathPublic) ? filePathPublic : null);
+
+      if (targetPath) {
+        try {
+          const data = fs.readFileSync(targetPath);
+          const ext = path.extname(targetPath).slice(1).toLowerCase();
+          res.setHeader("Content-Type", MIME[ext] || "application/octet-stream");
+          res.setHeader("Cache-Control", "public, max-age=2592000"); // 30 days
+          res.statusCode = 200;
+          res.end(data);
+          return;
+        } catch {
+          // Fall through
+        }
       }
+      res.statusCode = 404;
+      res.end("Not found");
+      return;
     }
 
     // 2. Serve static assets (dist/client and public)

@@ -272,13 +272,25 @@ INSERT INTO process_steps (title, description, sort_order) VALUES
   ('Executăm lucrarea principală', 'Săpături, demolări, terasamente, canalizare, pavaje sau asfaltare — în funcție de proiect.', 3),
   ('Finalizăm zona', 'Curățăm, nivelăm și predăm zona gata pentru următoarea etapă.', 4);
 
-INSERT INTO services (title, slug, short_description, sort_order, seo_title, seo_description) VALUES
-  ('Lucrări de terasament', 'lucrari-de-terasament', 'Nivelăm, pregătim și modelăm terenul pentru construcții, drumuri de acces, curți sau platforme.', 1, 'Lucrări de terasament Chișinău | Individual Construct', 'Executăm lucrări de terasament în Chișinău și suburbii: nivelare, modelare teren, pregătire pentru construcții.'),
-  ('Săpături fundații și cotlovane', 'sapaturi-fundatii-cotlovane', 'Executăm săpături pentru fundații, cotlovane și pregătirea terenului pentru turnarea betonului.', 2, 'Săpături fundații Chișinău | Individual Construct', 'Săpături pentru fundații și cotlovane în Chișinău. Echipă cu experiență și utilaje proprii.'),
-  ('Demolări', 'demolari', 'Demolăm construcții vechi, anexe, garduri, platforme sau elemente existente care trebuie eliminate înainte de o lucrare nouă.', 3, 'Demolări Chișinău | Individual Construct', 'Servicii de demolare în Chișinău: case vechi, anexe, garduri, platforme. Evacuare deșeuri inclusă.'),
-  ('Canalizare și apeduct', 'canalizare-apeduct', 'Executăm lucrări pentru rețele de canalizare și apeduct, inclusiv săpături, pregătire trasee și lucrări de conectare.', 4, 'Canalizare și apeduct Chișinău | Individual Construct', 'Lucrări de canalizare și apeduct în Chișinău: săpături trasee, conectări la rețea.'),
-  ('Pavaje și amenajări exterioare', 'pavaje-amenajari-exterioare', 'Amenajăm curți, alei, trotuare, parcări și zone exterioare prin lucrări de pavaj și pregătire corectă a stratului suport.', 5, 'Pavaje Chișinău | Individual Construct', 'Pavaje și amenajări exterioare în Chișinău: curți, alei, trotuare, parcări.'),
-  ('Asfaltare', 'asfaltare', 'Executăm lucrări de asfaltare pentru drumuri de acces, curți, platforme și spații exterioare.', 6, 'Asfaltare Chișinău | Individual Construct', 'Servicii de asfaltare în Chișinău: drumuri de acces, curți, platforme.');
+INSERT INTO services (title, slug, short_description, sort_order, seo_title, seo_description, featured_image) VALUES
+  ('Lucrări de terasament', 'lucrari-de-terasament', 'Nivelăm, pregătim și modelăm terenul pentru construcții, drumuri de acces, curți sau platforme.', 1, 'Lucrări de terasament Chișinău | Individual Construct', 'Executăm lucrări de terasament în Chișinău și suburbii: nivelare, modelare teren, pregătire pentru construcții.', '/media/lucrari/lucrare-02.jpg'),
+  ('Săpături fundații și cotlovane', 'sapaturi-fundatii-cotlovane', 'Executăm săpături pentru fundații, cotlovane și pregătirea terenului pentru turnarea betonului.', 2, 'Săpături fundații Chișinău | Individual Construct', 'Săpături pentru fundații și cotlovane în Chișinău. Echipă cu experiență și utilaje proprii.', '/media/lucrari/lucrare-03.jpg'),
+  ('Demolări', 'demolari', 'Demolăm construcții vechi, anexe, garduri, platforme sau elemente existente care trebuie eliminate înainte de o lucrare nouă.', 3, 'Demolări Chișinău | Individual Construct', 'Servicii de demolare în Chișinău: case vechi, anexe, garduri, platforme. Evacuare deșeuri inclusă.', '/media/lucrari/lucrare-06.jpg'),
+  ('Canalizare și apeduct', 'canalizare-apeduct', 'Executăm lucrări pentru rețele de canalizare și apeduct, inclusiv săpături, pregătire trasee și lucrări de conectare.', 4, 'Canalizare și apeduct Chișinău | Individual Construct', 'Lucrări de canalizare și apeduct în Chișinău: săpături trasee, conectări la rețea.', '/media/lucrari/lucrare-10.jpg'),
+  ('Pavaje și amenajări exterioare', 'pavaje-amenajari-exterioare', 'Amenajăm curți, alei, trotuare, parcări și zone exterioare prin lucrări de pavaj și pregătire corectă a stratului suport.', 5, 'Pavaje Chișinău | Individual Construct', 'Pavaje și amenajări exterioare în Chișinău: curți, alei, trotuare, parcări.', '/media/lucrari/lucrare-08.jpg'),
+  ('Asfaltare', 'asfaltare', 'Executăm lucrări de asfaltare pentru drumuri de acces, curți, platforme și spații exterioare.', 6, 'Asfaltare Chișinău | Individual Construct', 'Servicii de asfaltare în Chișinău: drumuri de acces, curți, platforme.', '/media/lucrari/lucrare-07.jpg');
+
+INSERT INTO gallery (title, description, category, image_path, sort_order) VALUES
+  ('Săpătură cotlovan și nivelare teren', 'Pregătire teren pentru construcție cu excavator șenilat în Chișinău.', 'Săpături & Terasament', '/media/lucrari/lucrare-02.jpg', 1),
+  ('Decopertare și profilare teren', 'Lucrări de terasament și evacuare pământ vegetal.', 'Terasament', '/media/lucrari/lucrare-03.jpg', 2),
+  ('Săpături fundație casă individuală', 'Săpătură mecanică pentru fundație continuă și cuzineți.', 'Fundații', '/media/lucrari/lucrare-04.jpg', 3),
+  ('Excavare de adâncime', 'Pregătire subsol și rețele edilitare cu utilaj de mare capacitate.', 'Excavări', '/media/lucrari/lucrare-05.jpg', 4),
+  ('Demolare construcție veche și evacuare', 'Demolare controlată cu picon și încărcare directă în basculantă.', 'Demolări', '/media/lucrari/lucrare-06.jpg', 5),
+  ('Modelare și compactare platformă', 'Stabilizare strat suport și pregătire zonă parcare.', 'Terasament', '/media/lucrari/lucrare-07.jpg', 6),
+  ('Amenajare exterioară și pavaj', 'Montare borduri și așternere strat criblură pentru pavaj.', 'Pavaje & Amenajări', '/media/lucrari/lucrare-08.jpg', 7),
+  ('Platformă curte și drum de acces', 'Amenajare curte rezidențială și compactare mecanică.', 'Amenajări', '/media/lucrari/lucrare-09.jpg', 8),
+  ('Canalizare și tranșee utilități', 'Săpături pentru conducte de apă și canalizare cu miniexcavator.', 'Canalizare', '/media/lucrari/lucrare-10.jpg', 9),
+  ('Finalizare șantier și evacuare moloz', 'Curățare completă a terenului și predare la cotă.', 'Finalizare', '/media/lucrari/lucrare-11.jpg', 10);
 
 INSERT INTO locations (name, slug, sort_order) VALUES
   ('Chișinău', 'chisinau', 1),

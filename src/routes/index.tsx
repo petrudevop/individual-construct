@@ -13,6 +13,7 @@ import srvPavaje from "@/assets/srv-pavaje.jpg";
 import srvAsfaltare from "@/assets/srv-asfaltare.jpg";
 import { FloatingCallButton } from "@/components/FloatingCallButton";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { StoriesCarousel } from "@/components/StoriesCarousel";
 import { track } from "@/lib/track";
 import { useSiteContent } from "@/lib/use-site-content";
 
@@ -183,32 +184,32 @@ const services = [
   {
     title: "Lucrări de terasament",
     text: "Nivelăm și pregătim terenul pentru construcție: decopertare, săpături de volum, compactare și formarea platformei.",
-    img: srvTerasament,
+    img: "/media/lucrari/lucrare-02.jpg",
   },
   {
     title: "Săpături fundații & cotlovane",
     text: "Săpăm fundații pentru case și pregătim cotlovane pentru subsoluri și clădiri mai mari, gata de turnat betonul.",
-    img: srvSapaturi,
+    img: "/media/lucrari/lucrare-03.jpg",
   },
   {
     title: "Demolări",
     text: "Demolăm case vechi, anexe, garduri și construcții industriale. Curățăm terenul și evacuăm molozul.",
-    img: srvDemolari,
+    img: "/media/lucrari/lucrare-06.jpg",
   },
   {
     title: "Canalizare & apeduct",
     text: "Săpăm tranșee, montăm țevi de canalizare și apeduct, racordăm la rețea și verificăm înainte de astupare.",
-    img: srvCanalizare,
+    img: "/media/lucrari/lucrare-10.jpg",
   },
   {
     title: "Pavaje & amenajări exterioare",
     text: "Pregătim pătura, montăm bordurile și așezăm pavajul pentru curți, alei, parcări și platforme.",
-    img: srvPavaje,
+    img: "/media/lucrari/lucrare-08.jpg",
   },
   {
     title: "Asfaltare",
     text: "Asfaltăm drumuri de acces, curți, parcări și platforme industriale, cu compactare corectă a fundației.",
-    img: srvAsfaltare,
+    img: "/media/lucrari/lucrare-07.jpg",
   },
 ];
 
@@ -360,6 +361,7 @@ function Index() {
       <Nav />
       <Hero />
       <Intro />
+      <StoriesCarousel />
       <Services />
       <Promises />
       <ClientTypes />
@@ -391,7 +393,9 @@ function Nav() {
   }, [menuOpen]);
 
   const navLinks = [
+    { href: "#media", label: "Media (Reels)" },
     { href: "#servicii", label: "Servicii" },
+    { href: "#lucrari", label: "Lucrări" },
     { href: "#clienti", label: "Pentru cine" },
     { href: "#zone", label: "Zone" },
     { href: "#proces", label: "Proces" },
@@ -400,26 +404,26 @@ function Nav() {
 
   return (
     <header className="absolute inset-x-0 top-0 z-20">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 text-[var(--hero-fg)] sm:px-6 sm:py-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 text-[var(--hero-fg)] sm:px-6 sm:py-5">
         {/* Logo */}
         <a
           href="#"
-          className="flex items-center gap-2 shrink-0"
+          className="flex items-center gap-1.5 shrink-0"
           aria-label="Individual Construct — acasă"
         >
-          <span className="font-display text-xl font-medium tracking-tight sm:text-2xl">
+          <span className="font-display text-lg font-semibold tracking-tight sm:text-2xl">
             Individual<span style={{ color: "var(--accent)" }}>·</span>Construct
           </span>
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-6 text-sm lg:gap-8 md:flex">
+        <nav className="hidden items-center gap-5 text-sm lg:gap-7 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => track("nav_click", { section: link.label })}
-              className="opacity-80 transition hover:opacity-100 whitespace-nowrap"
+              className="opacity-80 transition hover:opacity-100 whitespace-nowrap font-medium"
             >
               {link.label}
             </a>
@@ -428,24 +432,24 @@ function Nav() {
 
         {/* Right actions */}
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Primary CTA: phone — always visible */}
+          {/* Primary CTA: phone */}
           <a
             href={`tel:${PHONE_E164}`}
             onClick={() => track("cta_call_navbar", { phone: PHONE_E164 })}
             data-gtm-event="cta_call_navbar"
             aria-label={`Sună acum la ${PHONE_DISPLAY}`}
-            className="inline-flex items-center gap-2 rounded-sm bg-[var(--accent)] px-3 py-2.5 text-xs font-medium uppercase tracking-widest text-[var(--accent-foreground)] transition hover:opacity-90 sm:px-4"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3 py-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[var(--accent-foreground)] transition hover:opacity-90 sm:px-4 sm:py-2.5 shadow-sm"
           >
-            <Phone className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden />
+            <Phone className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" strokeWidth={2.2} aria-hidden />
             <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
-            <span className="sm:hidden">Sună</span>
+            <span className="sm:hidden">{PHONE_DISPLAY}</span>
           </a>
 
           {/* Secondary CTA: desktop */}
           <a
             href="#contact"
             onClick={() => track("cta_form_open", { source: "navbar" })}
-            className="hidden rounded-sm border border-[var(--hero-fg)]/30 px-4 py-2.5 text-xs font-medium uppercase tracking-widest transition hover:bg-[var(--hero-fg)]/10 md:inline-flex"
+            className="hidden rounded-full border border-[var(--hero-fg)]/30 px-4 py-2.5 text-xs font-medium uppercase tracking-wider transition hover:bg-[var(--hero-fg)]/10 md:inline-flex"
           >
             Solicită ofertă
           </a>
@@ -456,7 +460,7 @@ function Nav() {
             aria-label={menuOpen ? "Închide meniul" : "Deschide meniul"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
-            className="inline-flex items-center justify-center rounded-sm p-2.5 text-[var(--hero-fg)] transition hover:bg-[var(--hero-fg)]/10 md:hidden"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-[var(--hero-fg)] transition hover:bg-[var(--hero-fg)]/15 md:hidden"
           >
             {menuOpen ? (
               <X className="h-5 w-5" strokeWidth={2.2} />
@@ -469,14 +473,14 @@ function Nav() {
 
       {/* Mobile overlay menu */}
       {menuOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-[var(--hero-bg)]/98 backdrop-blur-sm text-[var(--hero-fg)] md:hidden">
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-6">
+        <div className="fixed inset-0 z-50 flex flex-col bg-[var(--hero-bg)]/98 backdrop-blur-md text-[var(--hero-fg)] md:hidden">
+          <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
             <a
               href="#"
               className="flex items-center gap-2"
               aria-label="Individual Construct — acasă"
             >
-              <span className="font-display text-xl font-medium tracking-tight text-[var(--hero-fg)] sm:text-2xl">
+              <span className="font-display text-xl font-medium tracking-tight text-[var(--hero-fg)]">
                 Individual<span style={{ color: "var(--accent)" }}>·</span>Construct
               </span>
             </a>
@@ -484,13 +488,13 @@ function Nav() {
               type="button"
               aria-label="Închide meniul"
               onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center justify-center rounded-sm p-2.5 text-[var(--hero-fg)] transition hover:bg-[var(--hero-fg)]/10"
+              className="inline-flex items-center justify-center rounded-lg p-2 text-[var(--hero-fg)] transition hover:bg-[var(--hero-fg)]/10"
             >
-              <X className="h-5 w-5" strokeWidth={2.2} />
+              <X className="h-6 w-6" strokeWidth={2.2} />
             </button>
           </div>
-          <nav className="flex flex-1 flex-col items-center justify-center gap-8 px-6">
-            {navLinks.map((link, i) => (
+          <nav className="flex flex-1 flex-col items-center justify-center gap-6 px-6">
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -498,8 +502,7 @@ function Nav() {
                   track("nav_click", { section: link.label });
                   setMenuOpen(false);
                 }}
-                className="font-display text-3xl text-[var(--hero-fg)] opacity-90 transition hover:opacity-100"
-                style={{ animationDelay: `${i * 60}ms` }}
+                className="font-display text-2xl text-[var(--hero-fg)] opacity-90 transition hover:opacity-100 hover:text-[var(--accent)]"
               >
                 {link.label}
               </a>
@@ -510,7 +513,7 @@ function Nav() {
                 track("cta_form_open", { source: "navbar_mobile" });
                 setMenuOpen(false);
               }}
-              className="mt-4 inline-flex items-center gap-3 rounded-sm bg-[var(--accent)] px-7 py-4 text-xs font-medium uppercase tracking-widest text-[var(--accent-foreground)] transition hover:opacity-90"
+              className="mt-3 inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-foreground)] transition hover:opacity-90"
             >
               Solicită ofertă
               <span aria-hidden>→</span>
@@ -533,7 +536,7 @@ function Hero() {
   const btn2Text = hp?.hero_secondary_button_text ?? "Vezi serviciile";
   const btn2Link = safeHref(hp?.hero_secondary_button_link ?? "#servicii");
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[var(--hero-bg)] text-[var(--hero-fg)]">
+    <section className="relative min-h-[90vh] sm:min-h-screen overflow-hidden bg-[var(--hero-bg)] text-[var(--hero-fg)] flex flex-col justify-end">
       <img
         src={imgSrc}
         alt="Excavator săpând cotlovan la apus pe șantierul Individual Construct"
@@ -541,48 +544,48 @@ function Hero() {
         height={1280}
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover opacity-55"
+        className="absolute inset-0 h-full w-full object-cover opacity-45 sm:opacity-55"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[var(--hero-bg)] via-[var(--hero-bg)]/70 to-transparent" />
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-end px-6 pb-24 pt-40">
-        <p className="eyebrow text-[var(--hero-fg-muted)]">
+      <div className="absolute inset-0 bg-gradient-to-t from-[var(--hero-bg)] via-[var(--hero-bg)]/80 sm:via-[var(--hero-bg)]/65 to-black/40 sm:to-transparent" />
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 pb-14 pt-28 sm:pb-20 sm:pt-36">
+        <p className="eyebrow text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">
           Terasament · Săpături · Demolări · Chișinău
         </p>
-        <h1 className="mt-6 max-w-4xl text-5xl leading-[1.05] sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+        <h1 className="mt-3 sm:mt-5 max-w-4xl text-3xl font-medium tracking-tight sm:text-5xl md:text-6xl lg:text-[4.75rem] leading-[1.12] sm:leading-[1.08]">
           {title ?? (
             <>
               Lucrări de terasament, fundații și amenajări{" "}
-              <em className="font-display italic" style={{ color: "var(--accent)" }}>
+              <em className="font-serif italic font-normal text-[var(--accent)]">
                 exterioare
               </em>{" "}
               în Chișinău.
             </>
           )}
         </h1>
-        <p className="mt-8 max-w-xl whitespace-pre-line text-base leading-relaxed text-[var(--hero-fg-muted)] md:text-lg">
+        <p className="mt-4 sm:mt-6 max-w-xl text-xs sm:text-base leading-relaxed text-[var(--hero-fg-muted)] md:text-lg">
           {subtitle ??
-            "De la săpături pentru fundații și pregătirea cotlovanelor, până la demolări, pavaje, asfaltare, canalizare și apeduct — Individual Construct execută lucrările grele de teren pentru case, curți și proiecte mai mari."}
+            "Săpături pentru fundații, cotlovane, demolări, pavaje, asfaltare și utilități în Chișinău și suburbii. Utilaje proprii și execuție directă pe șantier."}
         </p>
-        <div className="mt-10 flex flex-wrap items-center gap-4">
+        <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
           <a
             href={btn1Link}
-            className="inline-flex items-center gap-3 rounded-sm bg-[var(--accent)] px-7 py-4 text-xs font-medium uppercase tracking-widest text-[var(--accent-foreground)] transition hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 sm:px-7 sm:py-3.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-foreground)] transition hover:opacity-90 shadow-md"
           >
             {btn1Text}
             <span aria-hidden>→</span>
           </a>
           <a
             href={btn2Link}
-            className="inline-flex items-center gap-3 rounded-sm border border-[var(--hero-fg)]/30 px-7 py-4 text-xs font-medium uppercase tracking-widest transition hover:bg-[var(--hero-fg)]/10"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--hero-fg)]/35 px-5 py-3 sm:px-7 sm:py-3.5 text-xs font-semibold uppercase tracking-wider transition hover:bg-[var(--hero-fg)]/10"
           >
             {btn2Text}
           </a>
         </div>
-        <div className="mt-20 grid grid-cols-2 gap-8 border-t border-[var(--hero-fg)]/15 pt-10 md:grid-cols-4">
+        <div className="mt-12 sm:mt-16 grid grid-cols-2 gap-4 sm:gap-6 border-t border-[var(--hero-fg)]/15 pt-6 sm:pt-8 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label}>
-              <div className="font-display text-3xl md:text-4xl">{s.value}</div>
-              <div className="mt-1 text-xs uppercase tracking-widest text-[var(--hero-fg-muted)]">
+              <div className="font-display text-2xl sm:text-3xl md:text-4xl font-medium">{s.value}</div>
+              <div className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs uppercase tracking-wider text-[var(--hero-fg-muted)] font-medium">
                 {s.label}
               </div>
             </div>
