@@ -199,17 +199,17 @@ const services = [
   {
     title: "Canalizare & apeduct",
     text: "Săpăm tranșee, montăm țevi de canalizare și apeduct, racordăm la rețea și verificăm înainte de astupare.",
-    img: "/media/lucrari/lucrare-10.jpg",
+    img: "/media/lucrari/lucrare-07.jpg",
   },
   {
     title: "Pavaje & amenajări exterioare",
     text: "Pregătim pătura, montăm bordurile și așezăm pavajul pentru curți, alei, parcări și platforme.",
-    img: "/media/lucrari/lucrare-08.jpg",
+    img: "/media/lucrari/lucrare-09.jpg",
   },
   {
     title: "Asfaltare",
     text: "Asfaltăm drumuri de acces, curți, parcări și platforme industriale, cu compactare corectă a fundației.",
-    img: "/media/lucrari/lucrare-07.jpg",
+    img: "/media/lucrari/lucrare-11.jpg",
   },
 ];
 
@@ -528,7 +528,7 @@ function Nav() {
 function Hero() {
   const { data } = useSiteContent();
   const hp = data?.homepage;
-  const imgSrc = hp?.hero_image || heroImg;
+  const imgSrc = hp?.hero_image || "/media/lucrari/lucrare-08.jpg";
   const title = hp?.hero_title;
   const subtitle = hp?.hero_subtitle;
   const btn1Text = hp?.hero_primary_button_text ?? "Solicită ofertă";

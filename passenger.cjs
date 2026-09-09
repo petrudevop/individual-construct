@@ -142,12 +142,13 @@ async function runMigrations() {
       // Pages (CMS)
       `CREATE TABLE IF NOT EXISTS pages (id VARCHAR(36) PRIMARY KEY DEFAULT (UUID()), title VARCHAR(255) NOT NULL, slug VARCHAR(255) NOT NULL UNIQUE, content LONGTEXT, excerpt TEXT, featured_image VARCHAR(2000), template ENUM('default','landing','minimal') NOT NULL DEFAULT 'default', status ENUM('draft','published') NOT NULL DEFAULT 'draft', show_in_nav TINYINT(1) NOT NULL DEFAULT 0, nav_label VARCHAR(100), nav_order INT NOT NULL DEFAULT 0, parent_slug VARCHAR(255), seo_title VARCHAR(70), seo_description VARCHAR(160), og_title VARCHAR(100), og_description VARCHAR(200), og_image VARCHAR(2000), canonical_url VARCHAR(2000), schema_json TEXT, noindex TINYINT(1) NOT NULL DEFAULT 0, focus_keyword VARCHAR(100), created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
       // Update services with real work images
-      `UPDATE services SET featured_image = '/media/lucrari/lucrare-02.jpg' WHERE slug = 'lucrari-de-terasament' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
-      `UPDATE services SET featured_image = '/media/lucrari/lucrare-03.jpg' WHERE slug = 'sapaturi-fundatii-cotlovane' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
-      `UPDATE services SET featured_image = '/media/lucrari/lucrare-06.jpg' WHERE slug = 'demolari' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
-      `UPDATE services SET featured_image = '/media/lucrari/lucrare-10.jpg' WHERE slug = 'canalizare-apeduct' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
-      `UPDATE services SET featured_image = '/media/lucrari/lucrare-08.jpg' WHERE slug = 'pavaje-amenajari-exterioare' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
-      `UPDATE services SET featured_image = '/media/lucrari/lucrare-07.jpg' WHERE slug = 'asfaltare' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-02.jpg' WHERE slug = 'lucrari-de-terasament'`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-03.jpg' WHERE slug = 'sapaturi-fundatii-cotlovane'`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-06.jpg' WHERE slug = 'demolari'`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-07.jpg' WHERE slug = 'canalizare-apeduct'`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-09.jpg' WHERE slug = 'pavaje-amenajari-exterioare'`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-11.jpg' WHERE slug = 'asfaltare'`,
+      `UPDATE homepage_content SET hero_image = '/media/lucrari/lucrare-08.jpg' WHERE id = 1 AND (hero_image IS NULL OR hero_image = '' OR hero_image LIKE '%hero-%')`,
       // Gallery initial seed if empty
       `INSERT INTO gallery (title, description, category, image_path, sort_order)
        SELECT 'Săpătură cotlovan și nivelare teren', 'Pregătire teren pentru construcție cu excavator șenilat în Chișinău.', 'Săpături & Terasament', '/media/lucrari/lucrare-02.jpg', 1
