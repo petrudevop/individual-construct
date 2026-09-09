@@ -141,6 +141,44 @@ async function runMigrations() {
       `ALTER TABLE homepage_content ADD COLUMN IF NOT EXISTS stats_4_label VARCHAR(100) DEFAULT 'rază de 40 km'`,
       // Pages (CMS)
       `CREATE TABLE IF NOT EXISTS pages (id VARCHAR(36) PRIMARY KEY DEFAULT (UUID()), title VARCHAR(255) NOT NULL, slug VARCHAR(255) NOT NULL UNIQUE, content LONGTEXT, excerpt TEXT, featured_image VARCHAR(2000), template ENUM('default','landing','minimal') NOT NULL DEFAULT 'default', status ENUM('draft','published') NOT NULL DEFAULT 'draft', show_in_nav TINYINT(1) NOT NULL DEFAULT 0, nav_label VARCHAR(100), nav_order INT NOT NULL DEFAULT 0, parent_slug VARCHAR(255), seo_title VARCHAR(70), seo_description VARCHAR(160), og_title VARCHAR(100), og_description VARCHAR(200), og_image VARCHAR(2000), canonical_url VARCHAR(2000), schema_json TEXT, noindex TINYINT(1) NOT NULL DEFAULT 0, focus_keyword VARCHAR(100), created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+      // Update services with real work images
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-02.jpg' WHERE slug = 'lucrari-de-terasament' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-03.jpg' WHERE slug = 'sapaturi-fundatii-cotlovane' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-06.jpg' WHERE slug = 'demolari' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-10.jpg' WHERE slug = 'canalizare-apeduct' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-08.jpg' WHERE slug = 'pavaje-amenajari-exterioare' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
+      `UPDATE services SET featured_image = '/media/lucrari/lucrare-07.jpg' WHERE slug = 'asfaltare' AND (featured_image IS NULL OR featured_image = '' OR featured_image LIKE '%srv-%')`,
+      // Gallery initial seed if empty
+      `INSERT INTO gallery (title, description, category, image_path, sort_order)
+       SELECT 'Săpătură cotlovan și nivelare teren', 'Pregătire teren pentru construcție cu excavator șenilat în Chișinău.', 'Săpături & Terasament', '/media/lucrari/lucrare-02.jpg', 1
+       WHERE NOT EXISTS (SELECT 1 FROM gallery LIMIT 1)`,
+      `INSERT INTO gallery (title, description, category, image_path, sort_order)
+       SELECT 'Decopertare și profilare teren', 'Lucrări de terasament și evacuare pământ vegetal.', 'Terasament', '/media/lucrari/lucrare-03.jpg', 2
+       WHERE (SELECT COUNT(*) FROM gallery) = 1`,
+      `INSERT INTO gallery (title, description, category, image_path, sort_order)
+       SELECT 'Săpături fundație casă individuală', 'Săpătură mecanică pentru fundație continuă și cuzineți.', 'Fundații', '/media/lucrari/lucrare-04.jpg', 3
+       WHERE (SELECT COUNT(*) FROM gallery) = 2`,
+      `INSERT INTO gallery (title, description, category, image_path, sort_order)
+       SELECT 'Excavare de adâncime', 'Pregătire subsol și rețele edilitare cu utilaj de mare capacitate.', 'Excavări', '/media/lucrari/lucrare-05.jpg', 4
+       WHERE (SELECT COUNT(*) FROM gallery) = 3`,
+      `INSERT INTO gallery (title, description, category, image_path, sort_order)
+       SELECT 'Demolare construcție veche și evacuare', 'Demolare controlată cu picon și încărcare directă în basculantă.', 'Demolări', '/media/lucrari/lucrare-06.jpg', 5
+       WHERE (SELECT COUNT(*) FROM gallery) = 4`,
+      `INSERT INTO gallery (title, description, category, image_path, sort_order)
+       SELECT 'Modelare și compactare platformă', 'Stabilizare strat suport și pregătire zonă parcare.', 'Terasament', '/media/lucrari/lucrare-07.jpg', 6
+       WHERE (SELECT COUNT(*) FROM gallery) = 5`,
+      `INSERT INTO gallery (title, description, category, image_path, sort_order)
+       SELECT 'Amenajare exterioară și pavaj', 'Montare borduri și așternere strat criblură pentru pavaj.', 'Pavaje & Amenajări', '/media/lucrari/lucrare-08.jpg', 7
+       WHERE (SELECT COUNT(*) FROM gallery) = 6`,
+      `INSERT INTO gallery (title, description, category, image_path, sort_order)
+       SELECT 'Platformă curte și drum de acces', 'Amenajare curte rezidențială și compactare mecanică.', 'Amenajări', '/media/lucrari/lucrare-09.jpg', 8
+       WHERE (SELECT COUNT(*) FROM gallery) = 7`,
+      `INSERT INTO gallery (title, description, category, image_path, sort_order)
+       SELECT 'Canalizare și tranșee utilități', 'Săpături pentru conducte de apă și canalizare cu miniexcavator.', 'Canalizare', '/media/lucrari/lucrare-10.jpg', 9
+       WHERE (SELECT COUNT(*) FROM gallery) = 8`,
+      `INSERT INTO gallery (title, description, category, image_path, sort_order)
+       SELECT 'Finalizare șantier și evacuare moloz', 'Curățare completă a terenului și predare la cotă.', 'Finalizare', '/media/lucrari/lucrare-11.jpg', 10
+       WHERE (SELECT COUNT(*) FROM gallery) = 9`,
     ];
 
     for (const sql of migrations) {
