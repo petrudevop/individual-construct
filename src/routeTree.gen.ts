@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServiciiRouteImport } from './routes/servicii'
+import { Route as MediaRouteImport } from './routes/media'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as DespreRouteImport } from './routes/despre'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
@@ -46,6 +47,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const ServiciiRoute = ServiciiRouteImport.update({
   id: '/servicii',
   path: '/servicii',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MediaRoute = MediaRouteImport.update({
+  id: '/media',
+  path: '/media',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -193,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/$slug': typeof SlugRoute
   '/despre': typeof DespreRoute
   '/login': typeof LoginRoute
+  '/media': typeof MediaRoute
   '/servicii': typeof ServiciiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -222,6 +229,7 @@ export interface FileRoutesByTo {
   '/$slug': typeof SlugRoute
   '/despre': typeof DespreRoute
   '/login': typeof LoginRoute
+  '/media': typeof MediaRoute
   '/servicii': typeof ServiciiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -252,6 +260,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/despre': typeof DespreRoute
   '/login': typeof LoginRoute
+  '/media': typeof MediaRoute
   '/servicii': typeof ServiciiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -283,6 +292,7 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/despre'
     | '/login'
+    | '/media'
     | '/servicii'
     | '/sitemap.xml'
     | '/admin'
@@ -312,6 +322,7 @@ export interface FileRouteTypes {
     | '/$slug'
     | '/despre'
     | '/login'
+    | '/media'
     | '/servicii'
     | '/sitemap.xml'
     | '/blog/$slug'
@@ -341,6 +352,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/despre'
     | '/login'
+    | '/media'
     | '/servicii'
     | '/sitemap.xml'
     | '/_authenticated/admin'
@@ -372,6 +384,7 @@ export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   DespreRoute: typeof DespreRoute
   LoginRoute: typeof LoginRoute
+  MediaRoute: typeof MediaRoute
   ServiciiRoute: typeof ServiciiRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -394,6 +407,13 @@ declare module '@tanstack/react-router' {
       path: '/servicii'
       fullPath: '/servicii'
       preLoaderRoute: typeof ServiciiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/media': {
+      id: '/media'
+      path: '/media'
+      fullPath: '/media'
+      preLoaderRoute: typeof MediaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -664,6 +684,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   DespreRoute: DespreRoute,
   LoginRoute: LoginRoute,
+  MediaRoute: MediaRoute,
   ServiciiRoute: ServiciiRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogSlugRoute: BlogSlugRoute,

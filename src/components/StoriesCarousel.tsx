@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { Play, Volume2, VolumeX, X, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Play, Volume2, VolumeX, X, ChevronLeft, ChevronRight, Sparkles, ArrowRight } from "lucide-react";
 import { track } from "@/lib/track";
 
 export type StoryItem = {
@@ -102,22 +103,30 @@ export function StoriesCarousel({ stories = DEFAULT_STORIES }: { stories?: Story
             </p>
           </div>
 
-          {/* Navigation Arrows */}
-          <div className="hidden sm:flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => scroll("left")}
-              aria-label="Anterior"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground transition hover:border-foreground/40 hover:bg-background active:scale-95"
+          {/* Navigation and View All Link */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              to="/media"
+              className="text-xs sm:text-sm font-semibold text-[var(--accent)] hover:underline inline-flex items-center gap-1 mr-2"
             >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              onClick={() => scroll("right")}
-              aria-label="Următor"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground transition hover:border-foreground/40 hover:bg-background active:scale-95"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
+              Vezi pagina Media <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <div className="hidden sm:flex items-center gap-2">
+              <button
+                onClick={() => scroll("left")}
+                aria-label="Anterior"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground transition hover:border-foreground/40 hover:bg-background active:scale-95"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                onClick={() => scroll("right")}
+                aria-label="Următor"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background/80 text-foreground transition hover:border-foreground/40 hover:bg-background active:scale-95"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -187,7 +196,9 @@ export function StoriesCarousel({ stories = DEFAULT_STORIES }: { stories?: Story
   );
 }
 
-function InstagramStoryViewer({
+import { createPortal } from "react-dom";
+
+export function InstagramStoryViewer({
   stories,
   initialIndex,
   onClose,
@@ -200,7 +211,12 @@ function InstagramStoryViewer({
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const currentStory = stories[currentIndex];
 
@@ -245,12 +261,10 @@ function InstagramStoryViewer({
     }
   };
 
-  const handleVideoEnded = () => {
-    goToNext();
-  };
+  if (!mounted) return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md">
+  return createPortal(
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 backdrop-blur-md" style={{ height: "100dvh", width: "100vw" }}>
       {/* Background click to close on desktop */}
       <div className="absolute inset-0" onClick={onClose} />
 
@@ -258,7 +272,7 @@ function InstagramStoryViewer({
       <button
         onClick={onClose}
         aria-label="Închide Story"
-        className="absolute top-4 right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-white/30 backdrop-blur-md"
+        className="absolute top-4 right-4 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-white/30 backdrop-blur-md active:scale-95"
       >
         <X className="h-6 w-6" />
       </button>
@@ -394,7 +408,7 @@ function InstagramStoryViewer({
           <h4 className="font-display text-sm sm:text-base font-medium leading-snug">{currentStory.title}</h4>
           <div className="mt-3 flex items-center gap-3">
             <a
-              href="#contact"
+              href="/#contact"
               onClick={() => {
                 onClose();
                 track("story_cta_click", { story_id: currentStory.id });
@@ -406,6 +420,7 @@ function InstagramStoryViewer({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
