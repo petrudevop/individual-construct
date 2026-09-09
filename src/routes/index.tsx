@@ -396,7 +396,7 @@ function Nav() {
     { href: "#media", label: "Media" },
     { href: "/servicii", label: "Servicii" },
     { href: "#lucrari", label: "Lucrări" },
-    { href: "#clienti", label: "Despre" },
+    { href: "/despre", label: "Despre" },
     { href: "#contact", label: "Contact" },
   ];
 
@@ -901,7 +901,7 @@ function Packages() {
 function AboutSection() {
   const { data } = useSiteContent();
   const hp = data?.homepage;
-  const imgSrc = hp?.about_image || srvTerasament;
+  const imgSrc = hp?.about_image || "/media/lucrari/lucrare-08.jpg";
   return (
     <section id="despre" className="bg-secondary py-28">
       <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-center">
@@ -912,7 +912,7 @@ function AboutSection() {
             loading="lazy"
             width={1280}
             height={960}
-            className="aspect-[4/5] w-full rounded-sm object-cover"
+            className="aspect-[4/5] w-full rounded-sm object-cover shadow-lg"
           />
         </div>
         <div>
@@ -950,6 +950,14 @@ function AboutSection() {
               </dd>
             </div>
           </dl>
+          <div className="mt-10">
+            <a
+              href="/despre"
+              className="inline-flex items-center gap-2 rounded-sm border border-foreground/20 bg-background px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-foreground transition hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-md"
+            >
+              Află mai multe despre noi <span aria-hidden>→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
