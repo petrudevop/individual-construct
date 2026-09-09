@@ -393,12 +393,10 @@ function Nav() {
   }, [menuOpen]);
 
   const navLinks = [
-    { href: "#media", label: "Media (Reels)" },
-    { href: "#servicii", label: "Servicii" },
+    { href: "#media", label: "Media" },
+    { href: "/servicii", label: "Servicii" },
     { href: "#lucrari", label: "Lucrări" },
-    { href: "#clienti", label: "Pentru cine" },
-    { href: "#zone", label: "Zone" },
-    { href: "#proces", label: "Proces" },
+    { href: "#clienti", label: "Despre" },
     { href: "#contact", label: "Contact" },
   ];
 
@@ -534,7 +532,7 @@ function Hero() {
   const btn1Text = hp?.hero_primary_button_text ?? "Solicită ofertă";
   const btn1Link = safeHref(hp?.hero_primary_button_link ?? "#contact");
   const btn2Text = hp?.hero_secondary_button_text ?? "Vezi serviciile";
-  const btn2Link = safeHref(hp?.hero_secondary_button_link ?? "#servicii");
+  const btn2Link = safeHref(hp?.hero_secondary_button_link ?? "/servicii");
   return (
     <section className="relative min-h-[90vh] sm:min-h-screen overflow-hidden bg-[var(--hero-bg)] text-[var(--hero-fg)] flex flex-col justify-end">
       <img
