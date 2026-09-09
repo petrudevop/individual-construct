@@ -135,7 +135,7 @@ function DesprePage() {
       </section>
 
       {/* Core Advantages Grid */}
-      <section className="bg-secondary/40 border-y border-border py-16 sm:py-24">
+      <section className="bg-secondary/40 border-y border-border py-16 sm:py-24 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <span className="eyebrow text-xs uppercase tracking-widest text-[var(--accent)] font-semibold">
@@ -167,7 +167,7 @@ function DesprePage() {
       </section>
 
       {/* Equipment & Real Work Photos Strip */}
-      <section className="py-16 sm:py-24">
+      <section className="py-16 sm:py-24 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>

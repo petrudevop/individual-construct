@@ -198,7 +198,7 @@ function ServiciiPage() {
       </section>
 
       {/* Services Zig-Zag List */}
-      <section className="py-16 sm:py-24">
+      <section className="py-16 sm:py-24 overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 space-y-20 sm:space-y-32">
           {servicesList.map((srv, index) => {
             const isEven = index % 2 === 1;

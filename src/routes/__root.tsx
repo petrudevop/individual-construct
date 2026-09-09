@@ -132,7 +132,7 @@ export const Route = createRootRouteWithContext<{ queryClient: typeof queryClien
     ],
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" },
       { name: "theme-color", content: "#0a0a0a" },
       { title: "Individual Construct — Terasament, săpături și amenajări exterioare în Chișinău" },
       { name: "description", content: "Individual Construct execută săpături pentru fundații, terasamente, demolări, canalizare, apeduct, pavaje și asfaltare în Chișinău și împrejurimi." },

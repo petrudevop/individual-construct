@@ -454,22 +454,22 @@ function Intro() {
   const { data } = useSiteContent();
   const hp = data?.homepage;
   return (
-    <section className="border-b border-border bg-background py-28">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="border-b border-border bg-background py-16 sm:py-24 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="eyebrow">— Ce facem</p>
-        <div className="mt-4 grid gap-12 md:grid-cols-12">
-          <h2 className="text-4xl leading-tight md:col-span-7 md:text-5xl">
+        <div className="mt-4 grid gap-8 md:grid-cols-12 md:gap-12">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight break-words md:col-span-7">
             {hp?.intro_title ?? (
               <>
                 Pregătim terenul pentru construcție și finalizăm{" "}
-                <em className="italic" style={{ color: "var(--accent)" }}>
+                <em className="font-serif italic font-normal text-[var(--accent)]">
                   lucrările exterioare
                 </em>
                 .
               </>
             )}
           </h2>
-          <p className="whitespace-pre-line text-base leading-relaxed text-muted-foreground md:col-span-5 md:text-lg">
+          <p className="whitespace-pre-line text-sm sm:text-base leading-relaxed text-muted-foreground md:col-span-5 md:text-lg">
             {hp?.intro_text ??
               "Individual Construct execută lucrările esențiale înainte și după construcție: săpături pentru fundații, cotlovane, terasamente, demolări, canalizare, apeduct, pavaje și asfaltare. Lucrăm atât pentru clienți individuali, cât și pentru proiecte mai mari, unde este nevoie de utilaje, organizare și execuție corectă."}
           </p>
@@ -491,23 +491,23 @@ function Services() {
         }))
       : services;
   return (
-    <section id="servicii" className="bg-background py-28">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="servicii" className="bg-background py-16 sm:py-24 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="eyebrow">— Servicii</p>
-        <h2 className="mt-4 max-w-3xl text-4xl leading-tight md:text-5xl">
+        <h2 className="mt-3 max-w-3xl text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight break-words">
           Lucrările pe care le{" "}
-          <em className="italic" style={{ color: "var(--accent)" }}>
+          <em className="font-serif italic font-normal text-[var(--accent)]">
             executăm
           </em>
           .
         </h2>
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 sm:mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((s) => (
             <article
               key={s.title}
-              className="group overflow-hidden rounded-sm border border-border bg-card"
+              className="group overflow-hidden rounded-xl border border-border bg-card transition hover:border-[var(--accent)]/50 hover:shadow-lg"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                 <img
                   src={s.img}
                   alt={s.title}
@@ -517,9 +517,9 @@ function Services() {
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="p-6">
-                <h3 className="font-display text-2xl">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+              <div className="p-5 sm:p-6">
+                <h3 className="font-display text-xl sm:text-2xl font-medium">{s.title}</h3>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground">{s.text}</p>
               </div>
             </article>
           ))}
@@ -531,12 +531,12 @@ function Services() {
 
 function Promises() {
   return (
-    <section className="bg-[var(--hero-bg)] py-20 text-[var(--hero-fg)]">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-4">
+    <section className="bg-[var(--hero-bg)] py-14 sm:py-20 text-[var(--hero-fg)] overflow-hidden">
+      <div className="mx-auto grid max-w-7xl gap-6 sm:gap-10 px-4 sm:px-6 grid-cols-2 md:grid-cols-4">
         {promises.map((p) => (
-          <div key={p.title} className="border-t border-[var(--hero-fg)]/20 pt-6">
-            <div className="font-display text-2xl">{p.title}</div>
-            <div className="mt-2 text-sm text-[var(--hero-fg-muted)]">{p.note}</div>
+          <div key={p.title} className="border-t border-[var(--hero-fg)]/20 pt-4 sm:pt-6">
+            <div className="font-display text-lg sm:text-2xl font-medium leading-snug">{p.title}</div>
+            <div className="mt-1.5 text-xs sm:text-sm text-[var(--hero-fg-muted)]">{p.note}</div>
           </div>
         ))}
       </div>
@@ -546,17 +546,17 @@ function Promises() {
 
 function ClientTypes() {
   return (
-    <section id="clienti" className="bg-background py-28">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="clienti" className="bg-background py-16 sm:py-24 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="eyebrow">— Pentru cine lucrăm</p>
-        <h2 className="mt-4 max-w-3xl text-4xl leading-tight md:text-5xl">
+        <h2 className="mt-3 max-w-3xl text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight break-words">
           Clienți individuali și{" "}
-          <em className="italic" style={{ color: "var(--accent)" }}>
+          <em className="font-serif italic font-normal text-[var(--accent)]">
             proiecte
           </em>{" "}
           mai mari.
         </h2>
-        <div className="mt-16 grid gap-10 md:grid-cols-2">
+        <div className="mt-10 sm:mt-16 grid gap-6 sm:gap-10 md:grid-cols-2">
           <ClientColumn
             label="Clienți individuali"
             title="Pentru casa și curtea ta"
@@ -587,13 +587,13 @@ function ClientColumn({
   items: string[];
 }) {
   return (
-    <div className="rounded-sm border border-border bg-secondary/40 p-8">
+    <div className="rounded-xl border border-border bg-secondary/40 p-5 sm:p-8">
       <div className="eyebrow">{label}</div>
-      <h3 className="mt-3 font-display text-3xl">{title}</h3>
-      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{text}</p>
-      <ul className="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <h3 className="mt-2 font-display text-2xl sm:text-3xl font-medium">{title}</h3>
+      <p className="mt-3 text-xs sm:text-sm leading-relaxed text-muted-foreground">{text}</p>
+      <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {items.map((it) => (
-          <li key={it} className="flex items-start gap-2 text-sm">
+          <li key={it} className="flex items-start gap-2 text-xs sm:text-sm">
             <span aria-hidden style={{ color: "var(--accent)" }}>
               →
             </span>
@@ -607,25 +607,25 @@ function ClientColumn({
 
 function Areas() {
   return (
-    <section id="zone" className="border-y border-border bg-secondary/40 py-24">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="zone" className="border-y border-border bg-secondary/40 py-14 sm:py-20 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="eyebrow">— Aria de deservire</p>
-        <h2 className="mt-4 max-w-3xl text-4xl leading-tight md:text-5xl">
+        <h2 className="mt-3 max-w-3xl text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight break-words">
           Lucrări în Chișinău și{" "}
-          <em className="italic" style={{ color: "var(--accent)" }}>
+          <em className="font-serif italic font-normal text-[var(--accent)]">
             localitățile
           </em>{" "}
           din apropiere.
         </h2>
-        <p className="mt-6 max-w-2xl text-muted-foreground">
+        <p className="mt-3 max-w-2xl text-xs sm:text-base text-muted-foreground">
           Ne deplasăm cu utilajele într-o rază de circa 40 km în jurul Chișinăului. Dacă terenul tău
           e mai departe, întreabă-ne — de obicei găsim o soluție.
         </p>
-        <div className="mt-10 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
           {areas.map((a) => (
             <span
               key={a}
-              className="rounded-sm border border-border bg-background px-4 py-2 text-sm"
+              className="rounded-lg border border-border bg-background px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium"
             >
               {a}
             </span>
@@ -638,21 +638,21 @@ function Areas() {
 
 function Differentiators() {
   return (
-    <section className="bg-background py-28">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="bg-background py-16 sm:py-24 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="eyebrow">— De ce noi</p>
-        <h2 className="mt-4 max-w-3xl text-4xl leading-tight md:text-5xl">
+        <h2 className="mt-3 max-w-3xl text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight break-words">
           De ce să lucrezi cu{" "}
-          <em className="italic" style={{ color: "var(--accent)" }}>
+          <em className="font-serif italic font-normal text-[var(--accent)]">
             Individual Construct
           </em>
           .
         </h2>
-        <div className="mt-16 grid gap-px bg-border md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 sm:mt-16 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {differentiators.map((d) => (
-            <div key={d.title} className="bg-background p-8">
-              <div className="font-display text-2xl">{d.title}</div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d.note}</p>
+            <div key={d.title} className="rounded-xl border border-border bg-card p-5 sm:p-7 transition hover:border-[var(--accent)]/50">
+              <div className="font-display text-lg sm:text-xl font-medium leading-snug">{d.title}</div>
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground">{d.note}</p>
             </div>
           ))}
         </div>
@@ -667,45 +667,45 @@ function About() {
 
 function Packages() {
   return (
-    <section id="pachete" className="bg-secondary/40 border-y border-border py-28">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="pachete" className="bg-secondary/40 border-y border-border py-16 sm:py-24 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="eyebrow">— Pachete de servicii</p>
-        <h2 className="mt-4 max-w-3xl text-4xl leading-tight md:text-5xl">
+        <h2 className="mt-3 max-w-3xl text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight break-words">
           Trei pachete clare, de la{" "}
-          <em className="italic" style={{ color: "var(--accent)" }}>
+          <em className="font-serif italic font-normal text-[var(--accent)]">
             idee
           </em>{" "}
           la curte finalizată.
         </h2>
-        <p className="mt-6 max-w-2xl text-muted-foreground">
+        <p className="mt-3 max-w-2xl text-xs sm:text-base text-muted-foreground">
           Alegi pachetul potrivit etapei în care te afli. Le combinăm la nevoie, ca să nu plătești
           pentru ce nu îți trebuie.
         </p>
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 sm:mt-16 grid gap-6 lg:grid-cols-3">
           {packages.map((p) => (
             <article
               key={p.id}
               className={
-                "flex flex-col rounded-sm border bg-background p-8 transition " +
+                "flex flex-col rounded-2xl border bg-background p-5 sm:p-8 transition " +
                 (p.featured
-                  ? "border-[var(--accent)] shadow-[0_20px_60px_-30px_var(--accent)] lg:-translate-y-2"
+                  ? "border-[var(--accent)] shadow-xl lg:-translate-y-1"
                   : "border-border")
               }
             >
               <div className="eyebrow" style={p.featured ? { color: "var(--accent)" } : undefined}>
                 {p.eyebrow}
               </div>
-              <h3 className="mt-3 font-display text-3xl leading-tight">{p.name}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.tagline}</p>
+              <h3 className="mt-2 font-display text-2xl sm:text-3xl font-medium leading-tight">{p.name}</h3>
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground">{p.tagline}</p>
 
-              <div className="mt-6 rounded-sm bg-secondary/60 p-4">
+              <div className="mt-5 rounded-xl bg-secondary/60 p-4">
                 <div className="eyebrow text-muted-foreground">Pentru cine</div>
-                <p className="mt-2 text-sm leading-relaxed">{p.ideal}</p>
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed">{p.ideal}</p>
               </div>
 
-              <div className="mt-6">
+              <div className="mt-5">
                 <div className="eyebrow text-muted-foreground">Include</div>
-                <ul className="mt-3 space-y-2 text-sm">
+                <ul className="mt-2 space-y-1.5 text-xs sm:text-sm">
                   {p.includes.map((it) => (
                     <li key={it} className="flex items-start gap-2">
                       <span aria-hidden style={{ color: "var(--accent)" }}>
@@ -717,14 +717,14 @@ function Packages() {
                 </ul>
               </div>
 
-              <div className="mt-6">
+              <div className="mt-5">
                 <div className="eyebrow text-muted-foreground">Beneficii</div>
-                <ul className="mt-3 space-y-2 text-sm">
+                <ul className="mt-2 space-y-1.5 text-xs sm:text-sm">
                   {p.benefits.map((b) => (
                     <li key={b} className="flex items-start gap-2">
                       <span
                         aria-hidden
-                        className="mt-0.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full"
+                        className="mt-1 inline-block h-1.5 w-1.5 shrink-0 rounded-full"
                         style={{ backgroundColor: "var(--accent)" }}
                       />
                       <span className="text-muted-foreground">{b}</span>
@@ -738,9 +738,9 @@ function Packages() {
                 onClick={() => track("cta_package_select", { package: p.id })}
                 data-gtm-event="cta_package_select"
                 className={
-                  "mt-8 inline-flex w-full items-center justify-center gap-3 rounded-sm px-6 py-4 text-xs font-medium uppercase tracking-widest transition " +
+                  "mt-6 sm:mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs font-semibold uppercase tracking-wider transition active:scale-95 " +
                   (p.featured
-                    ? "bg-[var(--accent)] text-[var(--accent-foreground)] hover:opacity-90"
+                    ? "bg-[var(--accent)] text-[var(--accent-foreground)] hover:opacity-90 shadow-md"
                     : "border border-border hover:bg-secondary")
                 }
               >
@@ -759,8 +759,8 @@ function AboutSection() {
   const hp = data?.homepage;
   const imgSrc = hp?.about_image || "/media/lucrari/lucrare-08.jpg";
   return (
-    <section id="despre" className="bg-secondary py-28">
-      <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2 md:items-center">
+    <section id="despre" className="bg-secondary py-16 sm:py-24 overflow-hidden">
+      <div className="mx-auto grid max-w-7xl gap-10 sm:gap-16 px-4 sm:px-6 md:grid-cols-2 md:items-center">
         <div className="relative">
           <img
             src={imgSrc}
@@ -768,48 +768,48 @@ function AboutSection() {
             loading="lazy"
             width={1280}
             height={960}
-            className="aspect-[4/5] w-full rounded-sm object-cover shadow-lg"
+            className="aspect-[4/3] sm:aspect-[4/5] w-full rounded-2xl object-cover shadow-lg"
           />
         </div>
         <div>
           <p className="eyebrow">— Despre noi</p>
-          <h2 className="mt-4 text-4xl leading-tight md:text-5xl">
+          <h2 className="mt-3 text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight break-words">
             {hp?.about_title ?? (
               <>
                 Lucrăm pământul ca să poată începe{" "}
-                <em className="italic" style={{ color: "var(--accent)" }}>
+                <em className="font-serif italic font-normal text-[var(--accent)]">
                   construcția
                 </em>
                 .
               </>
             )}
           </h2>
-          <p className="mt-6 whitespace-pre-line text-base leading-relaxed text-muted-foreground md:text-lg">
+          <p className="mt-4 whitespace-pre-line text-sm sm:text-base leading-relaxed text-muted-foreground md:text-lg">
             {hp?.about_text ??
               "Individual Construct e o echipă cu utilaje proprii care face partea grea de teren: sapă, demolează, montează rețele, pavează și asfaltează. Pregătim cotlovanul, putem turna betonul unde este cazul, apoi predăm zona finalizată — gata pentru următoarea etapă sau pentru a fi folosită direct."}
           </p>
-          <dl className="mt-10 grid grid-cols-2 gap-8">
+          <dl className="mt-8 grid grid-cols-2 gap-4 sm:gap-8">
             <div>
-              <dt className="text-xs uppercase tracking-widest text-muted-foreground">
+              <dt className="text-[10px] sm:text-xs uppercase tracking-wider text-muted-foreground font-semibold">
                 {hp?.about_stat1_label ?? "Tip lucrări"}
               </dt>
-              <dd className="mt-2 font-display text-3xl">
+              <dd className="mt-1 font-display text-xl sm:text-3xl font-medium">
                 {hp?.about_stat1_value ?? "Teren & infrastructură"}
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-widest text-muted-foreground">
+              <dt className="text-[10px] sm:text-xs uppercase tracking-wider text-muted-foreground font-semibold">
                 {hp?.about_stat2_label ?? "Acoperire"}
               </dt>
-              <dd className="mt-2 font-display text-3xl">
+              <dd className="mt-1 font-display text-xl sm:text-3xl font-medium">
                 {hp?.about_stat2_value ?? "Chișinău & împrejurimi"}
               </dd>
             </div>
           </dl>
-          <div className="mt-10">
+          <div className="mt-8">
             <a
               href="/despre"
-              className="inline-flex items-center gap-2 rounded-sm border border-foreground/20 bg-background px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-foreground transition hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-md"
+              className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-background px-6 py-3 text-xs font-semibold uppercase tracking-wider text-foreground transition hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-md active:scale-95"
             >
               Află mai multe despre noi <span aria-hidden>→</span>
             </a>
@@ -822,22 +822,22 @@ function AboutSection() {
 
 function Process() {
   return (
-    <section id="proces" className="bg-background py-28">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="proces" className="bg-background py-16 sm:py-24 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <p className="eyebrow">— Cum lucrăm</p>
-        <h2 className="mt-4 max-w-3xl text-4xl leading-tight md:text-5xl">
+        <h2 className="mt-3 max-w-3xl text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight break-words">
           Patru pași simpli, de la solicitare la{" "}
-          <em className="italic" style={{ color: "var(--accent)" }}>
+          <em className="font-serif italic font-normal text-[var(--accent)]">
             finalizare
           </em>
           .
         </h2>
-        <div className="mt-16 grid gap-px bg-border md:grid-cols-4">
+        <div className="mt-10 sm:mt-16 grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {process.map((p) => (
-            <div key={p.n} className="bg-background p-8">
-              <div className="font-display text-5xl text-muted-foreground/40">{p.n}</div>
-              <div className="mt-6 font-display text-2xl">{p.title}</div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
+            <div key={p.n} className="rounded-xl border border-border bg-card p-5 sm:p-7">
+              <div className="font-display text-3xl sm:text-5xl font-semibold text-muted-foreground/30">{p.n}</div>
+              <div className="mt-4 font-display text-lg sm:text-xl font-medium">{p.title}</div>
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-muted-foreground">{p.text}</p>
             </div>
           ))}
         </div>
@@ -947,29 +947,29 @@ function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-[var(--hero-bg)] py-28 text-[var(--hero-fg)]">
-      <div className="mx-auto grid max-w-7xl gap-16 px-6 md:grid-cols-2">
+    <section id="contact" className="bg-[var(--hero-bg)] py-16 sm:py-24 text-[var(--hero-fg)] overflow-hidden">
+      <div className="mx-auto grid max-w-7xl gap-10 sm:gap-16 px-4 sm:px-6 md:grid-cols-2">
         <div>
           <p className="eyebrow text-[var(--hero-fg-muted)]">— Contact</p>
-          <h2 className="mt-4 text-4xl leading-tight md:text-6xl">
+          <h2 className="mt-3 text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight break-words">
             Ai nevoie de săpături, demolări sau{" "}
-            <em className="italic" style={{ color: "var(--accent)" }}>
+            <em className="font-serif italic font-normal text-[var(--accent)]">
               amenajări
             </em>{" "}
             exterioare?
           </h2>
-          <p className="mt-6 max-w-md text-[var(--hero-fg-muted)]">
+          <p className="mt-4 max-w-md text-xs sm:text-base leading-relaxed text-[var(--hero-fg-muted)]">
             Spune-ne ce lucrare ai de executat, unde se află terenul și în ce etapă este proiectul.
             Revenim cu o estimare și îți explicăm ce soluție se potrivește.
           </p>
-          <div className="mt-10 space-y-4 text-sm">
+          <div className="mt-8 space-y-4 text-sm">
             <div>
               <div className="eyebrow text-[var(--hero-fg-muted)]">Telefon</div>
               <a
                 href={`tel:${PHONE_E164}`}
                 onClick={() => track("cta_call_footer", { phone: PHONE_E164 })}
                 data-gtm-event="cta_call_footer"
-                className="mt-1 block font-display text-2xl"
+                className="mt-1 block font-display text-xl sm:text-2xl font-medium hover:text-[var(--accent)] transition-colors"
               >
                 {PHONE_DISPLAY}
               </a>
@@ -978,21 +978,21 @@ function Contact() {
               <div className="eyebrow text-[var(--hero-fg-muted)]">Email</div>
               <a
                 href="mailto:office@individualconstruct.md"
-                className="mt-1 block font-display text-2xl"
+                className="mt-1 block font-display text-lg sm:text-2xl font-medium hover:text-[var(--accent)] transition-colors break-all"
               >
                 office@individualconstruct.md
               </a>
             </div>
             <div>
               <div className="eyebrow text-[var(--hero-fg-muted)]">Bază & birou</div>
-              <div className="mt-1 font-display text-2xl">Chișinău, Republica Moldova</div>
+              <div className="mt-1 font-display text-lg sm:text-2xl font-medium">Chișinău, Republica Moldova</div>
             </div>
           </div>
         </div>
         <form
           ref={formRef}
           onSubmit={handleSubmit}
-          className="grid gap-5 rounded-sm border border-[var(--hero-fg)]/15 bg-[var(--hero-fg)]/[0.03] p-8"
+          className="grid gap-4 sm:gap-5 rounded-2xl border border-[var(--hero-fg)]/15 bg-[var(--hero-fg)]/[0.03] p-5 sm:p-8"
         >
           <Field id="lead-name" name="name" label="Nume" placeholder="Ion Popescu" required />
           <Field
@@ -1022,25 +1022,25 @@ function Contact() {
             <textarea
               id="lead-message"
               name="message"
-              rows={4}
-              placeholder="Suprafață, volum aproximativ, etapă a proiectului, termen dorit..."
-              className="mt-2 w-full border-b border-[var(--hero-fg)]/25 bg-transparent py-2 text-[var(--hero-fg)] placeholder:text-[var(--hero-fg-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+              rows={3}
+              placeholder="Suprafață, volum aproximativ, etapă a proiectului..."
+              className="mt-2 w-full border-b border-[var(--hero-fg)]/25 bg-transparent py-2.5 text-base text-[var(--hero-fg)] placeholder:text-[var(--hero-fg-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
           {status === "success" && (
-            <div className="rounded-sm border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-4 py-3 text-sm">
+            <div className="rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-4 py-3 text-sm text-[var(--accent)]">
               Mulțumim! Am primit cererea ta și revenim cât de curând.
             </div>
           )}
           {status === "error" && (
-            <div className="rounded-sm border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm">
+            <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-400">
               {errorMsg || "A apărut o eroare."}
             </div>
           )}
           <button
             type="submit"
             disabled={status === "sending"}
-            className="mt-2 inline-flex w-full items-center justify-center gap-3 rounded-sm bg-[var(--accent)] px-7 py-4 text-xs font-medium uppercase tracking-widest text-[var(--accent-foreground)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-7 py-4 text-xs font-semibold uppercase tracking-wider text-[var(--accent-foreground)] shadow-md transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 active:scale-95"
           >
             {status === "sending" ? "Se trimite..." : "Solicită o estimare →"}
           </button>
@@ -1077,7 +1077,7 @@ function Field({
         placeholder={placeholder}
         required={required}
         maxLength={250}
-        className="mt-2 w-full border-b border-[var(--hero-fg)]/25 bg-transparent py-2 text-[var(--hero-fg)] placeholder:text-[var(--hero-fg-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+        className="mt-2 w-full border-b border-[var(--hero-fg)]/25 bg-transparent py-2.5 text-base text-[var(--hero-fg)] placeholder:text-[var(--hero-fg-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
       />
     </div>
   );
@@ -1085,10 +1085,10 @@ function Field({
 
 function Footer() {
   return (
-    <footer className="bg-[var(--hero-bg)] border-t border-[var(--hero-fg)]/10 py-10 text-[var(--hero-fg-muted)]">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 text-xs uppercase tracking-widest md:flex-row">
+    <footer className="bg-[var(--hero-bg)] border-t border-[var(--hero-fg)]/10 py-8 text-[var(--hero-fg-muted)] overflow-hidden">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:px-6 text-xs uppercase tracking-wider text-center md:text-left md:flex-row">
         <div>© {new Date().getFullYear()} Individual Construct · Chișinău</div>
-        <div>Terasament · Săpături · Demolări · Pavaje · Asfaltare</div>
+        <div className="text-[11px] opacity-75">Terasament · Săpături · Demolări · Pavaje · Asfaltare</div>
       </div>
     </footer>
   );
