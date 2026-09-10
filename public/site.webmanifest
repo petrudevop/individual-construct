@@ -1,0 +1,16 @@
+{
+  "name": "Individual Construct",
+  "short_name": "Individual",
+  "description": "Terasament, săpături, pavaje și asfaltare în Chișinău",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

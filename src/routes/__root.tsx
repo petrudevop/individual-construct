@@ -111,6 +111,8 @@ export const Route = createRootRouteWithContext<{ queryClient: typeof queryClien
     if (t.site_verification_bing) extraMeta.push({ name: "msvalidate.01", content: t.site_verification_bing });
     return {
     links: [
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: appCss },

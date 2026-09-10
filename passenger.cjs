@@ -229,6 +229,7 @@ async function main() {
     woff: "font/woff",
     ttf: "font/ttf",
     txt: "text/plain; charset=utf-8",
+    webmanifest: "application/manifest+json",
   };
 
   const server = http.createServer(async (req, res) => {
@@ -262,9 +263,11 @@ async function main() {
     const isStaticAsset =
       reqPath.startsWith("/assets/") ||
       reqPath === "/favicon.ico" ||
+      reqPath === "/favicon.svg" ||
+      reqPath === "/site.webmanifest" ||
       reqPath === "/robots.txt" ||
       reqPath === "/llms.txt" ||
-      /\.(css|js|mjs|jpg|jpeg|png|gif|webp|svg|ico|pdf|woff2|woff|ttf|txt)$/i.test(reqPath);
+      /\.(css|js|mjs|jpg|jpeg|png|gif|webp|svg|ico|pdf|woff2|woff|ttf|txt|webmanifest)$/i.test(reqPath);
 
     if (isStaticAsset) {
       const clientFilePath = path.join(CLIENT_DIR, reqPath);
