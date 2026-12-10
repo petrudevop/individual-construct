@@ -268,14 +268,23 @@ button {
   transform: scale(0.97);
 }
 
+.ic-call-btn:focus {
+  outline: none;
+}
+
+.ic-call-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .ic-call-btn--hero {
   padding: 1rem 1.75rem;
   font-size: 0.85rem;
 }
 
 .ic-call-btn--compact {
-  padding: 0.52rem 0.95rem;
-  font-size: 0.72rem;
+  padding: 0.68rem 1.25rem;
+  font-size: 0.85rem;
 }
 
 .ic-call-btn--outline {
@@ -369,28 +378,31 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 }
 
 .ic-header--hero {
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35), transparent);
-  color: var(--hero-fg);
-  padding: 0.9rem 0;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  padding: 1.05rem 0;
 }
 
 .ic-header--hero.is-scrolled {
-  background: rgba(13, 15, 18, 0.95);
+  background: #000000;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  padding: 0.9rem 0;
 }
 
 .ic-header--solid {
-  background: rgba(250, 249, 246, 0.95);
+  background: rgba(0, 0, 0, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  color: var(--fg);
-  padding: 0.75rem 0;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  padding: 1rem 0;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
 .ic-header__inner {
@@ -402,7 +414,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 .ic-logo {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -411,14 +423,14 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 @media (min-width: 640px) {
   .ic-logo {
-    font-size: 1.4rem;
+    font-size: 1.55rem;
   }
 }
 
 .ic-nav-desktop {
   display: none;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.5rem;
 }
 
 @media (min-width: 768px) {
@@ -429,18 +441,18 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 .ic-nav-link {
   position: relative;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.88rem;
-  font-weight: 500;
+  padding: 0.6rem 1.05rem;
+  font-size: 1rem;
+  font-weight: 600;
   border-radius: var(--radius-sm);
-  opacity: 0.85;
+  opacity: 0.92;
   transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
 }
 
 .ic-nav-link:hover {
   opacity: 1;
-  background-color: rgba(128, 128, 128, 0.1);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .ic-nav-link.is-active {
@@ -452,8 +464,8 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 .ic-nav-link.is-active::after {
   content: "";
   position: absolute;
-  left: 0.85rem;
-  right: 0.85rem;
+  left: 1.05rem;
+  right: 1.05rem;
   bottom: 0;
   height: 2px;
   border-radius: 9999px;
@@ -463,17 +475,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 .ic-header__actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-}
-
-.ic-header__desktop-call {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .ic-header__desktop-call {
-    display: inline-flex;
-  }
+  gap: 0.75rem;
 }
 
 .ic-burger-btn {
@@ -1593,13 +1595,13 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 .ic-subhero {
   border-bottom: 1px solid var(--border);
   background: var(--card);
-  padding-top: 6rem;
+  padding-top: 6.5rem;
   padding-bottom: 3rem;
 }
 
 @media (min-width: 640px) {
   .ic-subhero {
-    padding-top: 7.5rem;
+    padding-top: 8rem;
     padding-bottom: 4rem;
   }
 }
@@ -1914,6 +1916,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 .ic-header--hero:not(.is-scrolled) .ic-lang-switch,
 .ic-header--hero.is-scrolled .ic-lang-switch,
+.ic-header--solid .ic-lang-switch,
 .ic-lang-switch--dark {
   border-color: rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.08);
@@ -1923,10 +1926,10 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.28rem 0.52rem;
+  padding: 0.36rem 0.65rem;
   border-radius: 9999px;
   font-family: var(--font-display);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   opacity: 0.72;

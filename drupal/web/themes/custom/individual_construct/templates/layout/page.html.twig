@@ -46,15 +46,6 @@
           <span>{{ ic_contact.phone_display }}</span>
         </a>
 
-        <a
-          href="{{ ic_contact.phone_href }}"
-          data-ic-call-source="navbar_secondary"
-          class="ic-header__desktop-call {{ is_home_hero ? 'ic-btn-secondary' : 'ic-btn-secondary ic-btn-secondary--light' }}"
-          style="padding: 0.55rem 1rem; font-size: 0.72rem;"
-        >
-          {{ ic_ui.nav_call_estimate|default('Sună pentru estimare') }}
-        </a>
-
         <button
           type="button"
           class="ic-burger-btn"
