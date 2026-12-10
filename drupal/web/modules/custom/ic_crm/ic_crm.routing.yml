@@ -1,0 +1,39 @@
+ic_crm.track:
+  path: '/api/ic-crm/track'
+  defaults:
+    _controller: '\Drupal\ic_crm\Controller\TrackingApiController::track'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+
+ic_crm.dashboard:
+  path: '/admin/crm'
+  defaults:
+    _controller: '\Drupal\ic_crm\Controller\CrmAdminController::dashboard'
+    _title: 'CRM Vizitatori & Acțiuni'
+  requirements:
+    _permission: 'administer ic crm'
+
+ic_crm.visitor_detail:
+  path: '/admin/crm/visitor/{visitor_id}'
+  defaults:
+    _controller: '\Drupal\ic_crm\Controller\CrmAdminController::visitorDetail'
+    _title: 'Detalii Vizitator CRM'
+  requirements:
+    _permission: 'administer ic crm'
+    visitor_id: '[A-Za-z0-9_-]{6,64}'
+
+ic_crm.events:
+  path: '/admin/crm/events'
+  defaults:
+    _controller: '\Drupal\ic_crm\Controller\CrmAdminController::eventsLog'
+    _title: 'Log Acțiuni & Click-uri'
+  requirements:
+    _permission: 'administer ic crm'
+
+ic_crm.export:
+  path: '/admin/crm/export'
+  defaults:
+    _controller: '\Drupal\ic_crm\Controller\CrmAdminController::exportCsv'
+  requirements:
+    _permission: 'administer ic crm'

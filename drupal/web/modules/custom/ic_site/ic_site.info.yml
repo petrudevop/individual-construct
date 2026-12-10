@@ -1,0 +1,6 @@
+name: 'Individual Construct Site'
+type: module
+description: 'Pagini publice orientate spre apeluri telefonice și setări pentru site-ul Individual Construct.'
+package: 'Individual Construct'
+core_version_requirement: ^11
+configure: ic_site.settings

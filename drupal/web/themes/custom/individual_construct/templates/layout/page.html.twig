@@ -1,0 +1,181 @@
+{% set is_custom_landing = is_home_hero or current_alias in ['/servicii', '/despre', '/media'] %}
+{% set lang_prefix = ic_lang == 'ru' ? '/ru' : '' %}
+
+<div class="ic-site-shell">
+  {# Unified Navbar #}
+  <header class="ic-header {{ is_home_hero ? 'ic-header--hero' : 'ic-header--solid' }}">
+    <div class="ic-container ic-header__inner">
+      <a href="{{ ic_home_url }}" class="ic-logo" aria-label="Individual Construct — {{ ic_ui.nav_home|default('Acasă') }}">
+        Individual<span class="ic-text-accent">·</span>Construct
+      </a>
+
+      <nav class="ic-nav-desktop" aria-label="Navigație principală">
+        {% for link in nav_links %}
+          <a href="{{ link.href }}" class="ic-nav-link {{ link.active ? 'is-active' : '' }}">
+            {{ link.label }}
+          </a>
+        {% endfor %}
+      </nav>
+
+      <div class="ic-header__actions">
+        {# Language Switcher RO | RU #}
+        <div class="ic-lang-switch" role="group" aria-label="Limba / Язык">
+          <a
+            href="{{ ic_lang_switch.ro }}"
+            data-ic-lang-switch="ro"
+            class="ic-lang-switch__item {{ ic_lang == 'ro' ? 'is-active' : '' }}"
+            hreflang="ro"
+          >RO</a>
+          <a
+            href="{{ ic_lang_switch.ru }}"
+            data-ic-lang-switch="ru"
+            class="ic-lang-switch__item {{ ic_lang == 'ru' ? 'is-active' : '' }}"
+            hreflang="ru"
+          >RU</a>
+        </div>
+
+        <a
+          href="{{ ic_contact.phone_href }}"
+          data-ic-call-source="navbar_primary"
+          class="ic-call-btn ic-call-btn--compact"
+          aria-label="{{ ic_ui.call_now|default('Sună acum') }} {{ ic_contact.phone_display }}"
+        >
+          <span class="ic-pulse-dot" aria-hidden="true"></span>
+          <svg class="ic-icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>{{ ic_contact.phone_display }}</span>
+        </a>
+
+        <a
+          href="{{ ic_contact.phone_href }}"
+          data-ic-call-source="navbar_secondary"
+          class="ic-header__desktop-call {{ is_home_hero ? 'ic-btn-secondary' : 'ic-btn-secondary ic-btn-secondary--light' }}"
+          style="padding: 0.55rem 1rem; font-size: 0.72rem;"
+        >
+          {{ ic_ui.nav_call_estimate|default('Sună pentru estimare') }}
+        </a>
+
+        <button
+          type="button"
+          class="ic-burger-btn"
+          data-ic-burger
+          aria-label="{{ ic_ui.open_menu|default('Deschide meniul de navigare') }}"
+          aria-expanded="false"
+        >
+          <svg class="ic-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  {# Main Content #}
+  <main id="main-content" role="main">
+    {% if page.highlighted %}
+      <div class="{{ is_custom_landing ? '' : 'ic-container ic-drupal-main' }}">
+        {{ page.highlighted }}
+      </div>
+    {% endif %}
+
+    {% if is_custom_landing %}
+      {{ page.content }}
+    {% else %}
+      <div class="ic-container ic-drupal-main">
+        {{ page.help }}
+        {{ page.content }}
+      </div>
+    {% endif %}
+  </main>
+
+  {# Footer #}
+  <footer class="ic-footer">
+    <div class="ic-container ic-footer__inner">
+      <div>© {{ "now"|date("Y") }} {{ ic_ui.footer_rights|default('Individual Construct · Chișinău') }}</div>
+      <div class="ic-footer__links">
+        <a href="{{ ic_home_url }}">{{ ic_ui.nav_home|default('Acasă') }}</a>
+        <a href="{{ lang_prefix }}/servicii">{{ ic_ui.nav_servicii|default('Servicii') }}</a>
+        <a href="{{ lang_prefix }}/despre">{{ ic_ui.nav_despre|default('Despre') }}</a>
+        <a href="{{ lang_prefix }}/media">{{ ic_ui.nav_media|default('Media') }}</a>
+        <a href="{{ ic_contact.phone_href }}" data-ic-call-source="footer" class="ic-text-accent">
+          {{ ic_ui.call_now|default('Sună') }}: {{ ic_contact.phone_display }}
+        </a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+{# Mobile Fullscreen Drawer (Portaled cleanly to body via main.js) #}
+<div class="ic-mobile-drawer" data-ic-mobile-drawer hidden>
+  <div class="ic-mobile-drawer__top">
+    <a href="{{ ic_home_url }}" class="ic-logo" style="color: #fff;">
+      Individual<span class="ic-text-accent">·</span>Construct
+    </a>
+    <div style="display: flex; align-items: center; gap: 0.65rem;">
+      <div class="ic-lang-switch ic-lang-switch--dark" role="group" aria-label="Limba / Язык">
+        <a href="{{ ic_lang_switch.ro }}" data-ic-lang-switch="ro" class="ic-lang-switch__item {{ ic_lang == 'ro' ? 'is-active' : '' }}">RO</a>
+        <a href="{{ ic_lang_switch.ru }}" data-ic-lang-switch="ru" class="ic-lang-switch__item {{ ic_lang == 'ru' ? 'is-active' : '' }}">RU</a>
+      </div>
+      <button type="button" class="ic-mobile-drawer__close" data-ic-drawer-close aria-label="{{ ic_ui.close_menu|default('Închide meniul') }}">
+        <svg class="ic-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ic-mobile-drawer__body">
+    <nav class="ic-mobile-nav" aria-label="Meniu mobil">
+      <a href="{{ ic_home_url }}" class="ic-mobile-nav__link {{ is_home_hero ? 'is-active' : '' }}">
+        <span>{{ ic_ui.nav_home|default('Acasă') }}</span>
+        <span>→</span>
+      </a>
+      {% for link in nav_links %}
+        <a href="{{ link.href }}" class="ic-mobile-nav__link {{ link.active ? 'is-active' : '' }}">
+          <span>{{ link.label }}</span>
+          <span>→</span>
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="ic-mobile-drawer__footer">
+      <a
+        href="{{ ic_contact.phone_href }}"
+        data-ic-call-source="mobile_drawer"
+        class="ic-call-btn ic-call-btn--full"
+      >
+        <span class="ic-pulse-dot" aria-hidden="true"></span>
+        <svg class="ic-icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>{{ ic_ui.call_direct|default('Sună direct') }} · {{ ic_contact.phone_display }}</span>
+      </a>
+      <div class="ic-mobile-drawer__schedule">
+        {{ ic_contact.schedule }} · {{ ic_contact.service_radius }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{# Mobile Sticky Bottom Call Bar (<768px) #}
+<div class="ic-mobile-callbar">
+  <a
+    href="{{ ic_contact.phone_href }}"
+    data-ic-call-source="mobile_sticky_bar"
+    class="ic-mobile-callbar__btn"
+  >
+    <span class="ic-pulse-dot" aria-hidden="true"></span>
+    <svg class="ic-icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>{{ ic_ui.mobile_sticky_label|default('Sună acum') }} · {{ ic_contact.phone_display }}</span>
+  </a>
+</div>
+
+{# Desktop Floating Call Button (>=768px) #}
+<a
+  href="{{ ic_contact.phone_href }}"
+  data-ic-floating-call
+  data-ic-call-source="desktop_floating"
+  class="ic-floating-call"
+  aria-label="{{ ic_ui.call_now|default('Sună acum') }} {{ ic_contact.phone_display }}"
+>
+  <span class="ic-pulse-dot" aria-hidden="true"></span>
+  <svg class="ic-icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  <span>{{ ic_ui.call_now|default('Sună acum') }} · {{ ic_contact.phone_display }}</span>
+</a>

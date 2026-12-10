@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for the Individual Construct CRM module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_page_attachments().
+ */
+function ic_crm_page_attachments(array &$attachments): void {
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    return;
+  }
+
+  $lang = \Drupal::languageManager()->getCurrentLanguage()->getId() === 'ru' ? 'ru' : 'ro';
+  $attachments['#attached']['library'][] = 'ic_crm/tracker';
+  $attachments['#attached']['drupalSettings']['icCrm'] = [
+    'endpoint' => '/api/ic-crm/track',
+    'lang' => $lang,
+  ];
+}

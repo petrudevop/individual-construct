@@ -1,0 +1,62 @@
+<?php
+
+/**
+ * @file
+ * Hook implementations for the Individual Construct Site module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function ic_site_theme(): array {
+  return [
+    'ic_home_page' => [
+      'variables' => [
+        'lang' => 'ro',
+        'ui' => [],
+        'contact' => [],
+        'hero_image' => '',
+        'about_image' => '',
+        'stats' => [],
+        'stories' => [],
+        'services' => [],
+        'promises' => [],
+        'client_types' => [],
+        'areas' => [],
+        'projects' => [],
+        'packages' => [],
+        'differentiators' => [],
+        'process' => [],
+      ],
+    ],
+    'ic_servicii_page' => [
+      'variables' => [
+        'lang' => 'ro',
+        'ui' => [],
+        'contact' => [],
+        'services' => [],
+      ],
+    ],
+    'ic_despre_page' => [
+      'variables' => [
+        'lang' => 'ro',
+        'ui' => [],
+        'contact' => [],
+        'about_image' => '',
+        'core_values' => [],
+        'fleet_photos' => [],
+      ],
+    ],
+    'ic_media_page' => [
+      'variables' => [
+        'lang' => 'ro',
+        'ui' => [],
+        'contact' => [],
+        'stories' => [],
+        'categories' => [],
+      ],
+    ],
+  ];
+}

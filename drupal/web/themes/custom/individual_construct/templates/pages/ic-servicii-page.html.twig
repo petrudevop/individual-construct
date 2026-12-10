@@ -1,0 +1,111 @@
+{% set lang_prefix = lang == 'ru' ? '/ru' : '' %}
+{% set home_url = lang == 'ru' ? '/ru' : '/' %}
+
+{# Subpage Hero #}
+<section class="ic-subhero">
+  <div class="ic-container">
+    <nav class="ic-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ home_url }}">{{ ui.nav_home }}</a>
+      <span aria-hidden="true">›</span>
+      <span>{{ ui.nav_servicii }}</span>
+    </nav>
+
+    <div style="max-width: 52rem;">
+      <span class="ic-pill">{{ ui.srv_badge }}</span>
+      <h1 class="ic-h1 ic-mt-4" style="font-size: clamp(1.85rem, 4.4vw, 3.6rem);">
+        {{ ui.srv_h1_pre }} <em class="ic-italic-accent">{{ ui.srv_h1_em }}</em>
+      </h1>
+      <p class="ic-lead ic-mt-4">
+        {{ ui.srv_lead }}
+      </p>
+
+      <div class="ic-hero__cta-row">
+        {% include 'individual_construct:call-cta' with {
+          phone_href: contact.phone_href,
+          label: ui.srv_hero_cta ~ ' · ' ~ contact.phone_display,
+          variant: 'hero',
+          source: 'servicii_hero',
+          pulse: true
+        } only %}
+      </div>
+
+      <div class="ic-trust-row">
+        <div class="ic-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>{{ ui.srv_trust_1 }}</span>
+        </div>
+        <div class="ic-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>{{ ui.srv_trust_2 }}</span>
+        </div>
+        <div class="ic-trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>{{ ui.srv_trust_3 }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Zig-Zag Detailed Services #}
+<section class="ic-section">
+  <div class="ic-container ic-zigzag-list">
+    {% for srv in services %}
+      <article id="{{ srv.slug }}" class="ic-zigzag-row {{ loop.index0 is odd ? 'ic-zigzag-row--reverse' : '' }}">
+        <div class="ic-zigzag-row__media">
+          <div class="ic-zigzag-frame">
+            <img src="{{ srv.img }}" alt="{{ srv.title }}" loading="lazy" />
+            <span class="ic-card__tag">{{ srv.badge }}</span>
+            <div class="ic-zigzag-num">{{ srv.number }}</div>
+          </div>
+        </div>
+
+        <div class="ic-zigzag-row__content">
+          <span class="ic-eyebrow ic-eyebrow--accent">{{ ui.srv_num_label }}{{ srv.number }}</span>
+          <h2 class="ic-h2 ic-mt-2">{{ srv.title }}</h2>
+          <p class="ic-mt-2" style="font-weight: 600; font-size: 1rem;">{{ srv.subtitle }}</p>
+          <p class="ic-card__desc">{{ srv.description }}</p>
+
+          <ul class="ic-checklist">
+            {% for feat in srv.features %}
+              <li>{{ feat }}</li>
+            {% endfor %}
+          </ul>
+
+          <div class="ic-zigzag-actions">
+            {% include 'individual_construct:call-cta' with {
+              phone_href: contact.phone_href,
+              label: ui.call_now ~ ' · ' ~ contact.phone_display,
+              sublabel: ui.srv_item_sublabel_prefix ~ srv.title|lower,
+              variant: 'primary',
+              source: 'servicii_item_' ~ srv.id
+            } only %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{# Bottom Call CTA Banner #}
+<section id="contact" class="ic-section ic-section--dark">
+  <div class="ic-container" style="max-width: 56rem; text-align: center;">
+    <span class="ic-eyebrow ic-eyebrow--accent">{{ ui.srv_bottom_eyebrow }}</span>
+    <h2 class="ic-h2 ic-mt-3">
+      {{ ui.srv_bottom_title_pre }} <em class="ic-italic-accent">{{ ui.srv_bottom_title_em }}</em>
+    </h2>
+    <p class="ic-lead ic-mt-4" style="margin-left: auto; margin-right: auto; color: var(--hero-fg-muted);">
+      {{ ui.srv_bottom_desc }}
+    </p>
+    <div class="ic-hero__cta-row" style="justify-content: center;">
+      {% include 'individual_construct:call-cta' with {
+        phone_href: contact.phone_href,
+        label: ui.srv_bottom_btn ~ ' · ' ~ contact.phone_display,
+        variant: 'hero',
+        source: 'servicii_bottom_cta',
+        pulse: true
+      } only %}
+      <a href="{{ lang_prefix }}/media" class="ic-btn-secondary">{{ ui.srv_bottom_media }}</a>
+    </div>
+  </div>
+</section>

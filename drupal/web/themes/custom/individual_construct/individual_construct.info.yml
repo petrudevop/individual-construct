@@ -1,0 +1,16 @@
+name: 'Individual Construct'
+type: theme
+description: 'Temă internă custom orientată pe apeluri telefonice directe pentru Individual Construct (Drupal 11 + SDC).'
+package: 'Individual Construct'
+base theme: stable9
+core_version_requirement: ^11
+
+libraries:
+  - individual_construct/global-styling
+
+regions:
+  header: 'Header'
+  highlighted: 'Mesaje sistem'
+  help: 'Ajutor'
+  content: 'Conținut principal'
+  footer: 'Footer'

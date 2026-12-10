@@ -1,0 +1,6 @@
+services:
+  ic_crm.tracker:
+    class: Drupal\ic_crm\Service\CrmTrackerService
+    arguments:
+      - '@database'
+      - '@datetime.time'

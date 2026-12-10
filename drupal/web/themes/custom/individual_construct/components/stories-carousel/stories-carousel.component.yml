@@ -1,0 +1,32 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Stories Carousel & Viewer
+status: stable
+group: Individual Construct
+description: Instagram Ads style vertical video reel carousel and fullscreen story viewer with phone call CTA.
+props:
+  type: object
+  required:
+    - stories
+    - phone_href
+    - phone_display
+  properties:
+    stories:
+      type: array
+      title: Stories List
+    phone_href:
+      type: string
+      title: Tel URI
+    phone_display:
+      type: string
+      title: Formatted Phone Number
+    media_url:
+      type: string
+      title: Media Page URL
+      default: '/media'
+    ui:
+      type: object
+      title: Localized UI Strings
+    show_header:
+      type: boolean
+      title: Show Section Header
+      default: true

@@ -1,0 +1,6 @@
+ic_crm.dashboard:
+  title: 'CRM Vizitatori & Apeluri'
+  description: 'Lista vizitatorilor unici (ID-uri), sursa traficului (UTM/Referrer) și acțiunile pe butoane.'
+  parent: system.admin
+  route_name: ic_crm.dashboard
+  weight: -5

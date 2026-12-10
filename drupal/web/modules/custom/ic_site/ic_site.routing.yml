@@ -1,0 +1,43 @@
+ic_site.home:
+  path: '/acasa'
+  defaults:
+    _controller: '\Drupal\ic_site\Controller\SitePageController::home'
+    _title_callback: '\Drupal\ic_site\Controller\SitePageController::getTitle'
+    _page_key: 'home'
+  requirements:
+    _permission: 'access content'
+
+ic_site.servicii:
+  path: '/servicii'
+  defaults:
+    _controller: '\Drupal\ic_site\Controller\SitePageController::servicii'
+    _title_callback: '\Drupal\ic_site\Controller\SitePageController::getTitle'
+    _page_key: 'servicii'
+  requirements:
+    _permission: 'access content'
+
+ic_site.despre:
+  path: '/despre'
+  defaults:
+    _controller: '\Drupal\ic_site\Controller\SitePageController::despre'
+    _title_callback: '\Drupal\ic_site\Controller\SitePageController::getTitle'
+    _page_key: 'despre'
+  requirements:
+    _permission: 'access content'
+
+ic_site.media:
+  path: '/media'
+  defaults:
+    _controller: '\Drupal\ic_site\Controller\SitePageController::media'
+    _title_callback: '\Drupal\ic_site\Controller\SitePageController::getTitle'
+    _page_key: 'media'
+  requirements:
+    _permission: 'access content'
+
+ic_site.settings:
+  path: '/admin/config/individual-construct'
+  defaults:
+    _form: '\Drupal\ic_site\Form\SiteSettingsForm'
+    _title: 'Setări Individual Construct (Apeluri, GTM & Contact)'
+  requirements:
+    _permission: 'administer site configuration'

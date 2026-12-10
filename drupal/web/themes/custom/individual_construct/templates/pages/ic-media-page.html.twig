@@ -1,0 +1,164 @@
+{% set lang_prefix = lang == 'ru' ? '/ru' : '' %}
+{% set home_url = lang == 'ru' ? '/ru' : '/' %}
+
+<div data-ic-media-page data-ic-stories-root>
+  {# Subpage Hero & Category Filter #}
+  <section class="ic-subhero">
+    <div class="ic-container">
+      <nav class="ic-breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ home_url }}">{{ ui.nav_home }}</a>
+        <span aria-hidden="true">›</span>
+        <span>{{ ui.nav_media }}</span>
+      </nav>
+
+      <div style="max-width: 52rem;">
+        <span class="ic-pill">{{ ui.media_badge }}</span>
+        <h1 class="ic-h1 ic-mt-4" style="font-size: clamp(1.85rem, 4.4vw, 3.6rem);">
+          {{ ui.media_h1_pre }} <em class="ic-italic-accent">{{ ui.media_h1_em }}</em>
+        </h1>
+        <p class="ic-lead ic-mt-4">
+          {{ ui.media_lead }}
+        </p>
+      </div>
+
+      <div class="ic-filter-bar" role="group" aria-label="Filter">
+        {% for cat in categories %}
+          <button
+            type="button"
+            class="ic-filter-btn {{ loop.first ? 'is-active' : '' }}"
+            data-ic-filter="{{ cat }}"
+          >
+            {{ cat }}
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# Videos Grid #}
+  <section class="ic-section">
+    <div class="ic-container">
+      <div style="margin-bottom: 1.5rem; font-size: 0.9rem; font-weight: 600;">
+        <span data-ic-media-count data-ic-count-suffix="{{ ui.media_count_suffix }}">{{ stories|length }} {{ ui.media_count_suffix }}</span>
+      </div>
+
+      <div class="ic-grid ic-grid--4">
+        {% for story in stories %}
+          <article
+            class="ic-story-card ic-story-card--grid"
+            data-ic-story-trigger="{{ loop.index0 }}"
+            data-story-id="{{ story.id }}"
+            data-story-title="{{ story.title }}"
+            data-story-category="{{ story.category }}"
+            data-story-video="{{ story.videoUrl }}"
+            tabindex="0"
+            role="button"
+            aria-label="{{ ui.stories_view }}: {{ story.title }}"
+          >
+            <div class="ic-story-card__media">
+              <img src="{{ story.thumbnailUrl }}" alt="{{ story.title }}" loading="lazy" class="ic-story-card__img" />
+              <div class="ic-story-card__scrim"></div>
+              <div class="ic-story-badge">
+                <span class="ic-story-badge__dot" aria-hidden="true"></span>
+                <span>{{ story.category }}</span>
+              </div>
+              <div class="ic-story-play">
+                <div class="ic-story-play__btn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </div>
+              </div>
+              <div class="ic-story-card__info">
+                <span class="ic-story-card__kicker">{{ ui.stories_kicker }}</span>
+                <h2 class="ic-story-card__title">{{ story.title }}</h2>
+                <div class="ic-story-card__footer">
+                  <span>{{ ui.stories_view }}</span>
+                  <span class="ic-text-accent">{{ ui.stories_watch }}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {# Fullscreen Story Viewer Modal #}
+  <div class="ic-story-modal" data-ic-story-modal hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ ui.stories_view }}">
+    <div class="ic-story-modal__backdrop" data-ic-story-close></div>
+
+    <button type="button" class="ic-story-modal__close" data-ic-story-close aria-label="{{ ui.stories_close }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+
+    <button type="button" class="ic-story-modal__nav ic-story-modal__nav--prev" data-ic-story-prev aria-label="{{ ui.stories_prev }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+
+    <button type="button" class="ic-story-modal__nav ic-story-modal__nav--next" data-ic-story-next aria-label="{{ ui.stories_next }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <div class="ic-story-viewer" data-ic-story-card>
+      <div class="ic-story-progress" data-ic-story-bars>
+        {% for story in stories %}
+          <div class="ic-story-progress__track">
+            <div class="ic-story-progress__fill" data-ic-bar-index="{{ loop.index0 }}"></div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="ic-story-viewer__header">
+        <div class="ic-story-viewer__brand">
+          <div class="ic-story-viewer__avatar">IC</div>
+          <div>
+            <p class="ic-story-viewer__name">Individual Construct</p>
+            <span class="ic-story-viewer__cat" data-ic-viewer-category></span>
+          </div>
+        </div>
+        <button type="button" class="ic-story-viewer__mute" data-ic-story-mute aria-label="{{ ui.stories_mute }}">
+          <svg class="ic-icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg class="ic-icon-sound-off" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
+        </button>
+      </div>
+
+      <div class="ic-story-viewer__stage">
+        <video class="ic-story-viewer__video" data-ic-viewer-video playsinline preload="metadata"></video>
+        <div class="ic-story-viewer__tap ic-story-viewer__tap--left" data-ic-story-prev></div>
+        <div class="ic-story-viewer__tap ic-story-viewer__tap--right" data-ic-story-next></div>
+      </div>
+
+      <div class="ic-story-viewer__footer">
+        <h4 class="ic-story-viewer__title" data-ic-viewer-title></h4>
+        <a href="{{ contact.phone_href }}" data-ic-call-source="media_story_viewer" class="ic-story-viewer__cta">
+          <svg class="ic-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>{{ ui.call_now }} · {{ contact.phone_display }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {# Bottom Call CTA Section #}
+  <section id="contact" class="ic-section ic-section--dark">
+    <div class="ic-container" style="max-width: 52rem; text-align: center;">
+      <span class="ic-eyebrow ic-eyebrow--accent">{{ ui.media_bottom_eyebrow }}</span>
+      <h2 class="ic-h2 ic-mt-3">
+        {{ ui.media_bottom_h2_pre }} <em class="ic-italic-accent">{{ ui.media_bottom_h2_em }}</em>
+      </h2>
+      <p class="ic-lead ic-mt-4" style="margin-left: auto; margin-right: auto; color: var(--hero-fg-muted);">
+        {{ ui.media_bottom_desc }}
+      </p>
+      <div class="ic-hero__cta-row" style="justify-content: center;">
+        {% include 'individual_construct:call-cta' with {
+          phone_href: contact.phone_href,
+          label: ui.call_now ~ ' · ' ~ contact.phone_display,
+          variant: 'hero',
+          source: 'media_bottom_cta',
+          pulse: true
+        } only %}
+        <a href="{{ lang_prefix }}/servicii" class="ic-btn-secondary">{{ ui.hero_secondary_btn }} →</a>
+      </div>
+    </div>
+  </section>
+</div>

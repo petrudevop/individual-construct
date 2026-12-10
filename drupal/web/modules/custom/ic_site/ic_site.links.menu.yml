@@ -1,0 +1,6 @@
+ic_site.settings:
+  title: 'Individual Construct (Apeluri & Contact)'
+  description: 'Configurează numărul de telefon principal pentru apeluri, programul de lucru și datele de contact.'
+  parent: system.admin_config_system
+  route_name: ic_site.settings
+  weight: 10

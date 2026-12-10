@@ -1,0 +1,7 @@
+services:
+  ic_site.data_provider:
+    class: Drupal\ic_site\Service\SiteDataProvider
+    arguments:
+      - '@config.factory'
+      - '@extension.list.theme'
+      - '@language_manager'

@@ -1,0 +1,140 @@
+{% set lang_prefix = lang == 'ru' ? '/ru' : '' %}
+{% set home_url = lang == 'ru' ? '/ru' : '/' %}
+
+{# Subpage Hero #}
+<section class="ic-subhero">
+  <div class="ic-container">
+    <nav class="ic-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ home_url }}">{{ ui.nav_home }}</a>
+      <span aria-hidden="true">›</span>
+      <span>{{ ui.nav_despre }}</span>
+    </nav>
+
+    <div style="max-width: 52rem;">
+      <span class="ic-pill">{{ ui.despre_badge }}</span>
+      <h1 class="ic-h1 ic-mt-4" style="font-size: clamp(1.85rem, 4.4vw, 3.6rem);">
+        {{ ui.despre_h1_pre }} <em class="ic-italic-accent">{{ ui.despre_h1_em }}</em>
+      </h1>
+      <p class="ic-lead ic-mt-4">
+        {{ ui.despre_lead }}
+      </p>
+    </div>
+  </div>
+</section>
+
+{# Story & Real Showcase #}
+<section class="ic-section">
+  <div class="ic-container ic-about-grid">
+    <div class="ic-about-img-wrap">
+      <img
+        src="{{ about_image }}"
+        alt="Individual Construct"
+        class="ic-about-img"
+      />
+      <div class="ic-about-float-badge">
+        <div style="font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--accent);">{{ ui.despre_years_val }}</div>
+        <p style="margin-top: 0.2rem; font-size: 0.8rem; color: var(--muted-fg); font-weight: 500;">
+          {{ ui.despre_years_desc }}
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <span class="ic-eyebrow ic-eyebrow--accent">{{ ui.despre_story_eyebrow }}</span>
+      <h2 class="ic-h2 ic-mt-3">
+        {{ ui.despre_story_h2 }}
+      </h2>
+      <p class="ic-lead ic-mt-4">
+        {{ ui.despre_story_p1 }}
+      </p>
+      <p class="ic-lead ic-mt-3">
+        {{ ui.despre_story_p2 }}
+      </p>
+
+      <div class="ic-stats-grid" style="border-top-color: var(--border); margin-top: 2rem; grid-template-columns: repeat(2, minmax(0, 1fr));">
+        <div>
+          <div style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 800;">{{ ui.despre_stat1_val }}</div>
+          <div class="ic-eyebrow ic-mt-2">{{ ui.despre_stat1_lbl }}</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-display); font-size: 1.75rem; font-weight: 800;">{{ ui.despre_stat2_val }}</div>
+          <div class="ic-eyebrow ic-mt-2">{{ ui.despre_stat2_lbl }}</div>
+        </div>
+      </div>
+
+      <div class="ic-hero__cta-row ic-mt-8">
+        {% include 'individual_construct:call-cta' with {
+          phone_href: contact.phone_href,
+          label: ui.call_direct ~ ' · ' ~ contact.phone_display,
+          variant: 'primary',
+          source: 'despre_story',
+          pulse: true
+        } only %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Core Advantages Grid #}
+<section class="ic-section ic-section--surface ic-border-y">
+  <div class="ic-container">
+    <span class="ic-eyebrow ic-eyebrow--accent">{{ ui.despre_adv_eyebrow }}</span>
+    <h2 class="ic-h2 ic-mt-3">{{ ui.despre_adv_h2 }}</h2>
+
+    <div class="ic-grid ic-grid--4 ic-mt-8">
+      {% for val in core_values %}
+        <div class="ic-feature-box">
+          <div class="ic-pill" style="margin-bottom: 1rem;">{{ val.badge }}</div>
+          <h3 class="ic-h3" style="font-size: 1.15rem;">{{ val.title }}</h3>
+          <p class="ic-card__desc">{{ val.desc }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Fleet & Real Site Photos #}
+<section class="ic-section">
+  <div class="ic-container">
+    <div class="ic-stories-header">
+      <div>
+        <span class="ic-eyebrow ic-eyebrow--accent">{{ ui.despre_fleet_eyebrow }}</span>
+        <h2 class="ic-h2 ic-mt-2">{{ ui.despre_fleet_h2 }}</h2>
+      </div>
+      <a href="{{ lang_prefix }}/servicii" class="ic-link-accent">{{ ui.despre_fleet_link }}</a>
+    </div>
+
+    <div class="ic-grid ic-grid--4 ic-mt-8">
+      {% for photo in fleet_photos %}
+        <div class="ic-card">
+          <div class="ic-card__media">
+            <img src="{{ photo.src }}" alt="{{ photo.alt }}" loading="lazy" />
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Bottom Call CTA Banner #}
+<section id="contact" class="ic-section ic-section--dark">
+  <div class="ic-container" style="max-width: 52rem; text-align: center;">
+    <span class="ic-eyebrow ic-eyebrow--accent">{{ ui.despre_bottom_eyebrow }}</span>
+    <h2 class="ic-h2 ic-mt-3">
+      {{ ui.despre_bottom_h2 }}
+    </h2>
+    <p class="ic-lead ic-mt-4" style="margin-left: auto; margin-right: auto; color: var(--hero-fg-muted);">
+      {{ ui.despre_bottom_desc }}
+    </p>
+    <div class="ic-hero__cta-row" style="justify-content: center;">
+      {% include 'individual_construct:call-cta' with {
+        phone_href: contact.phone_href,
+        label: ui.call_now ~ ' · ' ~ contact.phone_display,
+        variant: 'hero',
+        source: 'despre_bottom_cta',
+        pulse: true
+      } only %}
+      <a href="{{ lang_prefix }}/servicii" class="ic-btn-secondary">{{ ui.hero_secondary_btn }} →</a>
+    </div>
+  </div>
+</section>

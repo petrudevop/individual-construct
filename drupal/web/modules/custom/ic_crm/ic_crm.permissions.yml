@@ -1,0 +1,4 @@
+administer ic crm:
+  title: 'Administrează CRM Vizitatori & Acțiuni'
+  description: 'Permite vizualizarea listei de ID-uri de vizitatori, a surselor de trafic, a log-ului de acțiuni și exportul CSV.'
+  restrict access: true

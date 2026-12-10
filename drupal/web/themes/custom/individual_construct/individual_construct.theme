@@ -1,0 +1,212 @@
+<?php
+
+/**
+ * @file
+ * Preprocess functions for the Individual Construct theme.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function individual_construct_preprocess_html(array &$variables): void {
+  $isFront = \Drupal::service('path.matcher')->isFrontPage();
+  $currentPath = \Drupal::service('path.current')->getPath();
+  $lang = \Drupal::languageManager()->getCurrentLanguage()->getId() === 'ru' ? 'ru' : 'ro';
+  $isHomeRoute = $isFront || $currentPath === '/acasa';
+
+  $variables['ic_lang'] = $lang;
+  $variables['is_home_hero'] = $isHomeRoute;
+  $variables['attributes']['class'][] = $isHomeRoute ? 'ic-page-home' : 'ic-page-inner';
+  $variables['attributes']['class'][] = 'ic-lang-' . $lang;
+
+  // GTM Container ID from config (default GTM-5NT8BVCZ).
+  $gtmId = '';
+  if (\Drupal::hasService('ic_site.data_provider')) {
+    /** @var \Drupal\ic_site\Service\SiteDataProvider $provider */
+    $provider = \Drupal::service('ic_site.data_provider');
+    $contact = $provider->getContactSettings($lang);
+    $gtmId = $contact['gtm_id'] ?? '';
+  }
+  else {
+    $gtmId = strtoupper(trim((string) (\Drupal::config('ic_site.settings')->get('gtm_id') ?? 'GTM-5NT8BVCZ')));
+  }
+  $variables['ic_gtm_id'] = preg_match('/^GTM-[A-Z0-9]+$/', $gtmId) ? $gtmId : '';
+
+  // Ensure cache varies by interface language and ic_site settings.
+  $variables['#cache']['tags'][] = 'config:ic_site.settings';
+  $variables['#cache']['contexts'][] = 'languages:language_interface';
+  $variables['#cache']['contexts'][] = 'url.path';
+
+  // Ensure site icon and theme color are attached consistently.
+  $variables['#attached']['html_head'][] = [
+    [
+      '#tag' => 'meta',
+      '#attributes' => [
+        'name' => 'theme-color',
+        'content' => '#0a0a0a',
+      ],
+    ],
+    'ic_theme_color',
+  ];
+
+  $variables['#attached']['html_head_link'][] = [
+    [
+      'rel' => 'icon',
+      'type' => 'image/svg+xml',
+      'href' => '/themes/custom/individual_construct/favicon.svg',
+    ],
+  ];
+
+  $variables['#attached']['html_head_link'][] = [
+    [
+      'rel' => 'manifest',
+      'href' => '/site.webmanifest',
+    ],
+  ];
+
+  // Hreflang alternates for RO and RU.
+  $basePath = $isHomeRoute ? '/' : $currentPath;
+  $ruHref = $basePath === '/' ? '/ru' : '/ru' . $basePath;
+  $variables['#attached']['html_head_link'][] = [
+    ['rel' => 'alternate', 'hreflang' => 'ro', 'href' => $basePath],
+  ];
+  $variables['#attached']['html_head_link'][] = [
+    ['rel' => 'alternate', 'hreflang' => 'ru', 'href' => $ruHref],
+  ];
+
+  // JSON-LD structured data for GeneralContractor on homepage.
+  if ($isHomeRoute && \Drupal::hasService('ic_site.data_provider')) {
+    $provider = \Drupal::service('ic_site.data_provider');
+    $contact = $provider->getContactSettings($lang);
+    $media = $provider->getMediaBaseUrl();
+    $meta = $provider->getPageMeta('home', $lang);
+
+    $schema = [
+      '@context' => 'https://schema.org',
+      '@type' => 'GeneralContractor',
+      'name' => 'Individual Construct',
+      'description' => $meta['description'],
+      'url' => $lang === 'ru' ? '/ru' : '/',
+      'telephone' => $contact['phone_e164'],
+      'email' => $contact['email'],
+      'image' => $media . '/lucrari/lucrare-08.jpg',
+      'priceRange' => '$$',
+      'address' => [
+        '@type' => 'PostalAddress',
+        'streetAddress' => $contact['address_street'],
+        'postalCode' => $contact['address_postal'],
+        'addressLocality' => 'Chișinău',
+        'addressRegion' => 'Chișinău',
+        'addressCountry' => 'MD',
+      ],
+      'areaServed' => array_map(
+        static fn(string $name): array => ['@type' => 'Place', 'name' => $name],
+        $provider->getAreas($lang)
+      ),
+      'openingHoursSpecification' => [
+        [
+          '@type' => 'OpeningHoursSpecification',
+          'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          'opens' => '08:00',
+          'closes' => '19:00',
+        ],
+      ],
+    ];
+
+    $variables['#attached']['html_head'][] = [
+      [
+        '#tag' => 'script',
+        '#attributes' => ['type' => 'application/ld+json'],
+        '#value' => json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+      ],
+      'ic_json_ld_business',
+    ];
+  }
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function individual_construct_preprocess_page(array &$variables): void {
+  $isFront = \Drupal::service('path.matcher')->isFrontPage();
+  $currentPath = \Drupal::service('path.current')->getPath();
+  $aliasManager = \Drupal::service('path_alias.manager');
+  $alias = $aliasManager->getAliasByPath($currentPath);
+  $lang = \Drupal::languageManager()->getCurrentLanguage()->getId() === 'ru' ? 'ru' : 'ro';
+  $prefix = $lang === 'ru' ? '/ru' : '';
+
+  $isHomeRoute = $isFront || $currentPath === '/acasa';
+  $variables['is_home_hero'] = $isHomeRoute;
+  $variables['current_alias'] = $alias;
+  $variables['ic_lang'] = $lang;
+  $variables['ic_home_url'] = $lang === 'ru' ? '/ru' : '/';
+
+  // Build exact RO <-> RU switch URLs for the current page.
+  $cleanPath = $isHomeRoute ? '/' : $currentPath;
+  if ($cleanPath === '/acasa') {
+    $cleanPath = '/';
+  }
+  $variables['ic_lang_switch'] = [
+    'ro' => $cleanPath,
+    'ru' => $cleanPath === '/' ? '/ru' : '/ru' . $cleanPath,
+  ];
+
+  if (\Drupal::hasService('ic_site.data_provider')) {
+    /** @var \Drupal\ic_site\Service\SiteDataProvider $provider */
+    $provider = \Drupal::service('ic_site.data_provider');
+    $variables['ic_contact'] = $provider->getContactSettings($lang);
+    $variables['ic_ui'] = $provider->getUiStrings($lang);
+  }
+  else {
+    $variables['ic_contact'] = [
+      'phone_e164' => '+37379010026',
+      'phone_display' => '0790 10 026',
+      'phone_href' => 'tel:+37379010026',
+      'email' => 'office@individualconstruct.md',
+      'address_street' => 'Strada Meșterul Manole 1',
+      'address_city' => 'Chișinău, Republica Moldova',
+      'address_postal' => 'MD-2044',
+      'maps_url' => 'https://share.google/hcZPsfIVdV8TSW0g4',
+      'schedule' => 'Luni – Sâmbătă, 08:00 – 19:00',
+      'service_radius' => 'Chișinău & rază de 40 km',
+    ];
+    $variables['ic_ui'] = [];
+  }
+
+  $ui = $variables['ic_ui'];
+
+  // Exact menu order: Servicii, Despre, Media, Lucrări, Contact.
+  $variables['nav_links'] = [
+    [
+      'label' => $ui['nav_servicii'] ?? 'Servicii',
+      'href' => $prefix . '/servicii',
+      'active' => str_starts_with($alias, '/servicii'),
+    ],
+    [
+      'label' => $ui['nav_despre'] ?? 'Despre',
+      'href' => $prefix . '/despre',
+      'active' => $alias === '/despre',
+    ],
+    [
+      'label' => $ui['nav_media'] ?? 'Media',
+      'href' => $prefix . '/media',
+      'active' => $alias === '/media',
+    ],
+    [
+      'label' => $ui['nav_lucrari'] ?? 'Lucrări',
+      'href' => ($lang === 'ru' ? '/ru' : '') . '/#lucrari',
+      'active' => FALSE,
+    ],
+    [
+      'label' => $ui['nav_contact'] ?? 'Contact',
+      'href' => ($lang === 'ru' ? '/ru' : '') . '/#contact',
+      'active' => FALSE,
+    ],
+  ];
+
+  $variables['#cache']['contexts'][] = 'languages:language_interface';
+  $variables['#cache']['contexts'][] = 'url.path';
+  $variables['#cache']['tags'][] = 'config:ic_site.settings';
+}

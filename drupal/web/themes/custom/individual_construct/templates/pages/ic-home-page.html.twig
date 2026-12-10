@@ -1,0 +1,455 @@
+{% set lang_prefix = lang == 'ru' ? '/ru' : '' %}
+
+{# Hero Section (Call-First Primary Conversion) #}
+<section class="ic-hero">
+  <img
+    src="{{ hero_image }}"
+    alt="Individual Construct"
+    width="1920"
+    height="1280"
+    fetchpriority="high"
+    class="ic-hero__img"
+  />
+  <div class="ic-hero__scrim"></div>
+
+  <div class="ic-container ic-hero__content">
+    <div class="ic-live-badge">
+      <span class="ic-pulse-dot" aria-hidden="true"></span>
+      <span>{{ ui.hero_live }} · {{ contact.schedule }}</span>
+    </div>
+
+    <p class="ic-eyebrow ic-eyebrow--accent ic-mt-4">
+      {{ ui.hero_eyebrow }}
+    </p>
+
+    <h1 class="ic-h1 ic-mt-3" style="max-width: 56rem;">
+      {{ ui.hero_title_pre }} <em class="ic-italic-accent">{{ ui.hero_title_em }}</em> {{ ui.hero_title_post }}
+    </h1>
+
+    <p class="ic-hero__subtitle">
+      {{ ui.hero_subtitle }}
+    </p>
+
+    <div class="ic-hero__cta-row">
+      {% include 'individual_construct:call-cta' with {
+        phone_href: contact.phone_href,
+        label: ui.call_now ~ ' · ' ~ contact.phone_display,
+        sublabel: ui.hero_cta_sub,
+        variant: 'hero',
+        source: 'hero_primary',
+        pulse: true
+      } only %}
+
+      <a href="{{ lang_prefix }}/servicii" class="ic-btn-secondary">
+        {{ ui.hero_secondary_btn }} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <p class="ic-hero__note">
+      {{ ui.hero_note }}
+    </p>
+
+    <div class="ic-stats-grid">
+      {% for stat in stats %}
+        <div>
+          <div class="ic-stat__val">{{ stat.value }}</div>
+          <div class="ic-stat__lbl">{{ stat.label }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Intro Section #}
+<section class="ic-section ic-border-b">
+  <div class="ic-container">
+    <span class="ic-eyebrow">{{ ui.intro_eyebrow }}</span>
+    <div class="ic-intro-grid ic-mt-4">
+      <h2 class="ic-h2">
+        {{ ui.intro_title_pre }} <em class="ic-italic-accent">{{ ui.intro_title_em }}</em>{{ ui.intro_title_post }}
+      </h2>
+      <p class="ic-lead">
+        {{ ui.intro_text }}
+      </p>
+    </div>
+  </div>
+</section>
+
+{# Stories / Reels Carousel (SDC Component) #}
+{% include 'individual_construct:stories-carousel' with {
+  stories: stories,
+  phone_href: contact.phone_href,
+  phone_display: contact.phone_display,
+  media_url: lang_prefix ~ '/media',
+  ui: ui,
+  show_header: true
+} only %}
+
+{# Services Grid Section #}
+<section id="servicii" class="ic-section">
+  <div class="ic-container">
+    <div class="ic-stories-header">
+      <div>
+        <span class="ic-eyebrow">{{ ui.services_eyebrow }}</span>
+        <h2 class="ic-h2 ic-mt-3" style="max-width: 44rem;">
+          {{ ui.services_title_pre }} <em class="ic-italic-accent">{{ ui.services_title_em }}</em>.
+        </h2>
+      </div>
+      <div class="ic-stories-controls">
+        <a href="{{ lang_prefix }}/servicii" class="ic-link-accent">{{ ui.services_all_link }} →</a>
+      </div>
+    </div>
+
+    <div class="ic-grid ic-grid--3 ic-mt-8">
+      {% for srv in services %}
+        <article class="ic-card">
+          <div class="ic-card__media">
+            <img src="{{ srv.img }}" alt="{{ srv.title }}" loading="lazy" width="1280" height="960" />
+            <span class="ic-card__tag">{{ srv.badge }}</span>
+          </div>
+          <div class="ic-card__body">
+            <h3 class="ic-h3">{{ srv.title }}</h3>
+            <p class="ic-card__desc">{{ srv.short_description }}</p>
+            <div class="ic-mt-4">
+              <a href="{{ contact.phone_href }}" data-ic-call-source="service_{{ srv.id }}" class="ic-link-accent">
+                {{ ui.services_call_prefix }} {{ srv.title|lower }} →
+              </a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Promises Band #}
+<section class="ic-section ic-section--dark" style="padding: 3.5rem 0;">
+  <div class="ic-container ic-grid ic-grid--promises">
+    {% for p in promises %}
+      <div class="ic-promise-item">
+        <div class="ic-promise-item__title">{{ p.title }}</div>
+        <div class="ic-promise-item__note">{{ p.note }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{# Client Types #}
+<section id="clienti" class="ic-section">
+  <div class="ic-container">
+    <span class="ic-eyebrow">{{ ui.clients_eyebrow }}</span>
+    <h2 class="ic-h2 ic-mt-3" style="max-width: 44rem;">
+      {{ ui.clients_title_pre }} <em class="ic-italic-accent">{{ ui.clients_title_em }}</em> {{ ui.clients_title_post }}
+    </h2>
+
+    <div class="ic-grid ic-grid--2 ic-mt-8">
+      <div class="ic-client-box">
+        <span class="ic-eyebrow">{{ ui.clients_ind_label }}</span>
+        <h3 class="ic-h3 ic-mt-2">{{ ui.clients_ind_title }}</h3>
+        <p class="ic-card__desc">{{ ui.clients_ind_text }}</p>
+        <ul class="ic-checklist ic-checklist--2col">
+          {% for item in client_types.individual %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="ic-client-box">
+        <span class="ic-eyebrow">{{ ui.clients_big_label }}</span>
+        <h3 class="ic-h3 ic-mt-2">{{ ui.clients_big_title }}</h3>
+        <p class="ic-card__desc">{{ ui.clients_big_text }}</p>
+        <ul class="ic-checklist ic-checklist--2col">
+          {% for item in client_types.larger %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Served Areas #}
+<section id="zone" class="ic-section ic-section--surface ic-border-y">
+  <div class="ic-container">
+    <span class="ic-eyebrow">{{ ui.areas_eyebrow }}</span>
+    <h2 class="ic-h2 ic-mt-3" style="max-width: 44rem;">
+      {{ ui.areas_title_pre }} <em class="ic-italic-accent">{{ ui.areas_title_em }}</em> {{ ui.areas_title_post }}
+    </h2>
+    <p class="ic-lead ic-mt-3">
+      {{ ui.areas_text }}
+    </p>
+    <div class="ic-chips">
+      {% for area in areas %}
+        <span class="ic-chip">{{ area }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Real Work Gallery (#lucrari) #}
+<section id="lucrari" class="ic-section ic-section--surface ic-border-b">
+  <div class="ic-container">
+    <span class="ic-eyebrow">{{ ui.projects_eyebrow }}</span>
+    <h2 class="ic-h2 ic-mt-3" style="max-width: 44rem;">
+      {{ ui.projects_title_pre }} <em class="ic-italic-accent">{{ ui.projects_title_em }}</em>
+    </h2>
+    <p class="ic-lead ic-mt-2">
+      {{ ui.projects_subtitle }}
+    </p>
+
+    <div class="ic-grid ic-grid--3 ic-mt-8">
+      {% for item in projects %}
+        <article class="ic-card">
+          <div class="ic-card__media">
+            <img src="{{ item.image_path }}" alt="{{ item.title }}" loading="lazy" />
+            {% if item.category %}
+              <span class="ic-card__tag">{{ item.category }}</span>
+            {% endif %}
+          </div>
+          <div class="ic-card__body">
+            <h3 class="ic-h3" style="font-size: 1.15rem;">{{ item.title }}</h3>
+            {% if item.description %}
+              <p class="ic-card__desc">{{ item.description }}</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Packages (All CTAs converted to direct Phone Calls) #}
+<section id="pachete" class="ic-section ic-section--surface ic-border-b">
+  <div class="ic-container">
+    <span class="ic-eyebrow">{{ ui.packages_eyebrow }}</span>
+    <h2 class="ic-h2 ic-mt-3" style="max-width: 44rem;">
+      {{ ui.packages_title_pre }} <em class="ic-italic-accent">{{ ui.packages_title_em }}</em> {{ ui.packages_title_post }}
+    </h2>
+    <p class="ic-lead ic-mt-3">
+      {{ ui.packages_subtitle }}
+    </p>
+
+    <div class="ic-grid ic-grid--3 ic-mt-8">
+      {% for pkg in packages %}
+        <article class="ic-package {{ pkg.featured ? 'ic-package--featured' : '' }}">
+          <span class="ic-eyebrow {{ pkg.featured ? 'ic-eyebrow--accent' : '' }}">{{ pkg.eyebrow }}</span>
+          <h3 class="ic-h3 ic-mt-2">{{ pkg.name }}</h3>
+          <p class="ic-card__desc">{{ pkg.tagline }}</p>
+
+          <div class="ic-package__ideal">
+            <span class="ic-eyebrow">{{ ui.pkg_for_whom }}</span>
+            <p class="ic-card__desc" style="color: var(--fg);">{{ pkg.ideal }}</p>
+          </div>
+
+          <div class="ic-mt-6">
+            <span class="ic-eyebrow">{{ ui.pkg_includes }}</span>
+            <ul class="ic-package__list">
+              {% for inc in pkg.includes %}
+                <li><span class="ic-text-accent" aria-hidden="true">→</span><span>{{ inc }}</span></li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="ic-mt-6">
+            <span class="ic-eyebrow">{{ ui.pkg_benefits }}</span>
+            <ul class="ic-package__list">
+              {% for ben in pkg.benefits %}
+                <li style="color: var(--muted-fg);">
+                  <span class="ic-text-accent" aria-hidden="true">•</span><span>{{ ben }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="ic-package__cta">
+            {% include 'individual_construct:call-cta' with {
+              phone_href: contact.phone_href,
+              label: pkg.cta ~ ' · ' ~ contact.phone_display,
+              variant: pkg.featured ? 'full' : 'outline',
+              source: 'package_' ~ pkg.id
+            } only %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Differentiators #}
+<section class="ic-section">
+  <div class="ic-container">
+    <span class="ic-eyebrow">{{ ui.diff_eyebrow }}</span>
+    <h2 class="ic-h2 ic-mt-3" style="max-width: 44rem;">
+      {{ ui.diff_title_pre }} <em class="ic-italic-accent">{{ ui.diff_title_em }}</em>.
+    </h2>
+    <div class="ic-grid ic-grid--4 ic-mt-8">
+      {% for diff in differentiators %}
+        <div class="ic-feature-box">
+          <div class="ic-h3" style="font-size: 1.2rem;">{{ diff.title }}</div>
+          <p class="ic-card__desc">{{ diff.note }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# About Section (#despre) #}
+<section id="despre" class="ic-section ic-section--secondary">
+  <div class="ic-container ic-about-grid">
+    <div class="ic-about-img-wrap">
+      <img
+        src="{{ about_image }}"
+        alt="Individual Construct"
+        loading="lazy"
+        width="1280"
+        height="960"
+        class="ic-about-img ic-about-img--tall"
+      />
+    </div>
+    <div>
+      <span class="ic-eyebrow">{{ ui.about_eyebrow }}</span>
+      <h2 class="ic-h2 ic-mt-3">
+        {{ ui.about_title_pre }} <em class="ic-italic-accent">{{ ui.about_title_em }}</em>.
+      </h2>
+      <p class="ic-lead ic-mt-4">
+        {{ ui.about_text }}
+      </p>
+
+      <div class="ic-stats-grid" style="border-top-color: var(--border); margin-top: 2rem;">
+        <div>
+          <dt class="ic-eyebrow">{{ ui.about_stat1_label }}</dt>
+          <dd style="margin: 0.35rem 0 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 600;">
+            {{ ui.about_stat1_val }}
+          </dd>
+        </div>
+        <div>
+          <dt class="ic-eyebrow">{{ ui.about_stat2_label }}</dt>
+          <dd style="margin: 0.35rem 0 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 600;">
+            {{ ui.about_stat2_val }}
+          </dd>
+        </div>
+      </div>
+
+      <div class="ic-hero__cta-row ic-mt-8">
+        <a href="{{ lang_prefix }}/despre" class="ic-btn-secondary ic-btn-secondary--light">
+          {{ ui.about_more_btn }} <span aria-hidden="true">→</span>
+        </a>
+        {% include 'individual_construct:call-cta' with {
+          phone_href: contact.phone_href,
+          label: ui.call_now ~ ' · ' ~ contact.phone_display,
+          variant: 'primary',
+          source: 'about_section'
+        } only %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Process Section #}
+<section id="proces" class="ic-section">
+  <div class="ic-container">
+    <span class="ic-eyebrow">{{ ui.process_eyebrow }}</span>
+    <h2 class="ic-h2 ic-mt-3" style="max-width: 44rem;">
+      {{ ui.process_title_pre }} <em class="ic-italic-accent">{{ ui.process_title_em }}</em>.
+    </h2>
+    <div class="ic-grid ic-grid--4 ic-mt-8">
+      {% for step in process %}
+        <div class="ic-feature-box">
+          <div class="ic-process-num">{{ step.n }}</div>
+          <div class="ic-h3 ic-mt-4" style="font-size: 1.2rem;">{{ step.title }}</div>
+          <p class="ic-card__desc">{{ step.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# Direct Call Contact Section (Zero Forms - Pure Call Focus) #}
+<section id="contact" class="ic-section ic-section--dark">
+  <div class="ic-container ic-contact-grid">
+    <div>
+      <span class="ic-eyebrow ic-eyebrow--hero-muted">{{ ui.contact_eyebrow }}</span>
+      <h2 class="ic-h2 ic-mt-3">
+        {{ ui.contact_title_pre }} <em class="ic-italic-accent">{{ ui.contact_title_em }}</em> {{ ui.contact_title_post }}
+      </h2>
+      <p class="ic-lead ic-mt-4" style="color: var(--hero-fg-muted);">
+        {{ ui.contact_desc }}
+      </p>
+
+      <div class="ic-contact-info-list">
+        <div>
+          <span class="ic-eyebrow ic-eyebrow--hero-muted">{{ ui.contact_phone_label }}</span>
+          <a href="{{ contact.phone_href }}" data-ic-call-source="contact_left_number" class="ic-contact-info-val">
+            {{ contact.phone_display }}
+          </a>
+        </div>
+        <div>
+          <span class="ic-eyebrow ic-eyebrow--hero-muted">{{ ui.contact_addr_label }}</span>
+          <a href="{{ contact.maps_url }}" target="_blank" rel="noopener noreferrer" data-ic-maps-link class="ic-contact-info-val">
+            {{ contact.address_street }}, {{ contact.address_postal }} · {{ contact.address_city }}
+          </a>
+        </div>
+        <div>
+          <span class="ic-eyebrow ic-eyebrow--hero-muted">{{ ui.contact_email_label }}</span>
+          <a href="mailto:{{ contact.email }}" class="ic-contact-info-val">
+            {{ contact.email }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ic-call-card">
+      <div class="ic-live-badge">
+        <span class="ic-pulse-dot" aria-hidden="true"></span>
+        <span>{{ ui.call_card_live }} · {{ contact.schedule }}</span>
+      </div>
+
+      <span class="ic-eyebrow ic-eyebrow--hero-muted ic-mt-6">{{ ui.call_card_eyebrow }}</span>
+      <a
+        href="{{ contact.phone_href }}"
+        data-ic-call-source="contact_card_huge_number"
+        class="ic-call-card__number"
+      >
+        {{ contact.phone_display }}
+      </a>
+      <p class="ic-card__desc" style="color: var(--hero-fg-muted);">
+        {{ ui.call_card_desc }}
+      </p>
+
+      <div class="ic-call-card__actions">
+        {% include 'individual_construct:call-cta' with {
+          phone_href: contact.phone_href,
+          label: ui.call_card_btn ~ ' · ' ~ contact.phone_display,
+          variant: 'full',
+          source: 'contact_card_primary',
+          pulse: true
+        } only %}
+
+        <button
+          type="button"
+          class="ic-copy-btn"
+          data-ic-copy-phone="{{ contact.phone_display }}"
+          data-ic-copied-label="{{ ui.call_card_copied }}"
+        >
+          <svg class="ic-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span data-ic-copy-label>{{ ui.call_card_copy }}</span>
+        </button>
+      </div>
+
+      <ul class="ic-call-perks">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>{{ ui.call_perk_1 }}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>{{ ui.call_perk_2 }} {{ contact.service_radius }}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>{{ ui.call_perk_3 }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

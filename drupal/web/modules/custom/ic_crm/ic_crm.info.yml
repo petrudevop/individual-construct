@@ -1,0 +1,6 @@
+name: 'Individual Construct CRM & Visitor Tracking'
+type: module
+description: 'CRM intern în Drupal pentru urmărirea ID-urilor de vizitatori, sursei de trafic (UTM / Referrer) și a fiecărei acțiuni / apel telefonic.'
+package: 'Individual Construct'
+core_version_requirement: ^11
+configure: ic_crm.dashboard

@@ -1,0 +1,17 @@
+ic_crm.dashboard_tab:
+  route_name: ic_crm.dashboard
+  title: 'Vizitatori (ID-uri)'
+  base_route: ic_crm.dashboard
+  weight: 0
+
+ic_crm.events_tab:
+  route_name: ic_crm.events
+  title: 'Log Acțiuni'
+  base_route: ic_crm.dashboard
+  weight: 10
+
+ic_crm.settings_tab:
+  route_name: ic_site.settings
+  title: 'Setări Telefon & GTM'
+  base_route: ic_crm.dashboard
+  weight: 20
