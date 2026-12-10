@@ -23,7 +23,6 @@
         {% include 'individual_construct:call-cta' with {
           phone_href: contact.phone_href,
           label: ui.srv_hero_cta,
-          sublabel: contact.phone_display,
           variant: 'hero',
           source: 'servicii_hero'
         } only %}
@@ -75,8 +74,7 @@
           <div class="ic-zigzag-actions">
             {% include 'individual_construct:call-cta' with {
               phone_href: contact.phone_href,
-              label: ui.call_now ~ ' · ' ~ contact.phone_display,
-              sublabel: ui.srv_item_sublabel_prefix ~ srv.title|lower,
+              label: ui.call_now,
               variant: 'primary',
               source: 'servicii_item_' ~ srv.id
             } only %}
@@ -101,7 +99,6 @@
       {% include 'individual_construct:call-cta' with {
         phone_href: contact.phone_href,
         label: ui.srv_bottom_btn,
-        sublabel: contact.phone_display,
         variant: 'hero',
         source: 'servicii_bottom_cta'
       } only %}

@@ -28,8 +28,7 @@
     <div class="ic-hero__cta-row">
       {% include 'individual_construct:call-cta' with {
         phone_href: contact.phone_href,
-        label: ui.call_now ~ ' · ' ~ contact.phone_display,
-        sublabel: ui.hero_cta_sub,
+        label: ui.call_now,
         variant: 'hero',
         source: 'hero_primary'
       } only %}
@@ -259,7 +258,6 @@
             {% include 'individual_construct:call-cta' with {
               phone_href: contact.phone_href,
               label: pkg.cta,
-              sublabel: contact.phone_display,
               variant: pkg.featured ? 'full' : 'outline',
               source: 'package_' ~ pkg.id
             } only %}
@@ -332,7 +330,6 @@
         {% include 'individual_construct:call-cta' with {
           phone_href: contact.phone_href,
           label: ui.call_now,
-          sublabel: contact.phone_display,
           variant: 'primary',
           source: 'about_section'
         } only %}
@@ -411,7 +408,6 @@
         {% include 'individual_construct:call-cta' with {
           phone_href: contact.phone_href,
           label: ui.call_card_btn,
-          sublabel: contact.phone_display,
           variant: 'full',
           source: 'contact_card_primary'
         } only %}

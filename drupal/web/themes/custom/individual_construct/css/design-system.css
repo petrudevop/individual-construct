@@ -248,17 +248,18 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   min-height: 50px;
   border-radius: 12px;
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-size: 0.82rem;
-  line-height: 1.25;
+  font-size: 0.8rem;
+  line-height: 1;
   text-align: center;
-  padding: 0.8rem 1.35rem;
+  white-space: nowrap;
+  padding: 0.78rem 1.5rem;
   background-color: var(--accent);
   color: var(--accent-fg);
   border: 1px solid transparent;
@@ -286,9 +287,9 @@ button {
 }
 
 .ic-call-btn--hero {
-  min-height: 54px;
-  padding: 0.85rem 1.5rem;
-  font-size: 0.84rem;
+  min-height: 50px;
+  padding: 0.78rem 1.5rem;
+  font-size: 0.8rem;
 }
 
 .ic-call-btn--compact {
@@ -325,27 +326,9 @@ button {
 
 .ic-call-btn--full {
   width: 100%;
-  min-height: 52px;
-  padding: 0.85rem 1.25rem;
-  font-size: 0.84rem;
-}
-
-.ic-call-btn__text {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.15rem;
-  line-height: 1.2;
-}
-
-.ic-call-btn__sub {
-  font-size: 0.75rem;
-  font-weight: 600;
-  opacity: 0.92;
-  text-transform: none;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
+  min-height: 50px;
+  padding: 0.78rem 1.5rem;
+  font-size: 0.8rem;
 }
 
 .ic-btn-secondary {
@@ -353,12 +336,14 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 48px;
+  min-height: 50px;
   border-radius: 12px;
-  padding: 0.8rem 1.35rem;
+  padding: 0.78rem 1.5rem;
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   border: 1px solid rgba(255, 255, 255, 0.35);
@@ -1180,15 +1165,17 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  min-height: 48px;
-  padding: 0.8rem 1.25rem;
+  min-height: 50px;
+  padding: 0.78rem 1.5rem;
   border-radius: 12px;
   border: 1px solid rgba(250, 248, 244, 0.22);
   background: rgba(255, 255, 255, 0.05);
   color: var(--hero-fg);
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   transition: background-color 0.2s ease, border-color 0.2s ease;
