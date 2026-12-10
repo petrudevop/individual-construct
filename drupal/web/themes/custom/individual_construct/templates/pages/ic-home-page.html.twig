@@ -13,12 +13,7 @@
   <div class="ic-hero__scrim"></div>
 
   <div class="ic-container ic-hero__content">
-    <div class="ic-live-badge">
-      <span class="ic-pulse-dot" aria-hidden="true"></span>
-      <span>{{ ui.hero_live }} · {{ contact.schedule }}</span>
-    </div>
-
-    <p class="ic-eyebrow ic-eyebrow--accent ic-mt-4">
+    <p class="ic-eyebrow ic-eyebrow--accent">
       {{ ui.hero_eyebrow }}
     </p>
 
@@ -36,8 +31,7 @@
         label: ui.call_now ~ ' · ' ~ contact.phone_display,
         sublabel: ui.hero_cta_sub,
         variant: 'hero',
-        source: 'hero_primary',
-        pulse: true
+        source: 'hero_primary'
       } only %}
 
       <a href="{{ lang_prefix }}/servicii" class="ic-btn-secondary">
@@ -399,12 +393,7 @@
     </div>
 
     <div class="ic-call-card">
-      <div class="ic-live-badge">
-        <span class="ic-pulse-dot" aria-hidden="true"></span>
-        <span>{{ ui.call_card_live }} · {{ contact.schedule }}</span>
-      </div>
-
-      <span class="ic-eyebrow ic-eyebrow--hero-muted ic-mt-6">{{ ui.call_card_eyebrow }}</span>
+      <span class="ic-eyebrow ic-eyebrow--hero-muted">{{ ui.call_card_eyebrow }}</span>
       <a
         href="{{ contact.phone_href }}"
         data-ic-call-source="contact_card_huge_number"
@@ -421,8 +410,7 @@
           phone_href: contact.phone_href,
           label: ui.call_card_btn ~ ' · ' ~ contact.phone_display,
           variant: 'full',
-          source: 'contact_card_primary',
-          pulse: true
+          source: 'contact_card_primary'
         } only %}
 
         <button
