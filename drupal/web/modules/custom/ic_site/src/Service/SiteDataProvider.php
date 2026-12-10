@@ -151,7 +151,7 @@ final class SiteDataProvider {
         'open_menu' => 'Открыть меню',
         'close_menu' => 'Закрыть меню',
         'call_now' => 'Позвонить',
-        'call_direct' => 'Позвонить напрямую',
+        'call_direct' => 'Позвонить',
         'mobile_sticky_label' => 'Позвонить сейчас',
         'footer_rights' => 'Individual Construct · Кишинёв, Молдова',
 
@@ -243,7 +243,7 @@ final class SiteDataProvider {
         'about_stat1_val' => 'Земля и инфраструктура',
         'about_stat2_label' => 'Зона выезда',
         'about_stat2_val' => 'Кишинёв и пригород',
-        'about_more_btn' => 'Подробнее о компании',
+        'about_more_btn' => 'О компании',
 
         // Process
         'process_eyebrow' => '— Как мы работаем',
@@ -262,8 +262,8 @@ final class SiteDataProvider {
         'call_card_live' => 'Отвечаем лично',
         'call_card_eyebrow' => 'Звоните прямо на участок',
         'call_card_desc' => 'Вы говорите напрямую с руководителем техники. Сразу подскажем подходящий экскаватор, свободные даты и ориентировочную стоимость.',
-        'call_card_btn' => 'Позвонить сейчас',
-        'call_card_copy' => 'Скопировать номер телефона',
+        'call_card_btn' => 'Позвонить',
+        'call_card_copy' => 'Скопировать номер',
         'call_card_copied' => 'Номер скопирован',
         'call_perk_1' => 'Оценка по телефону за 2 минуты без ожидания',
         'call_perk_2' => 'Собственная техника готова к выезду:',
@@ -274,7 +274,7 @@ final class SiteDataProvider {
         'srv_h1_pre' => 'Земляные работы, котлованы и',
         'srv_h1_em' => 'благоустройство территории',
         'srv_lead' => 'Выполняем тяжёлые работы на участке собственной техникой в Кишинёве и радиусе 40 км. От расчистки земли и фундаментов до плитки и асфальта под ключ.',
-        'srv_hero_cta' => 'Позвонить для консультации',
+        'srv_hero_cta' => 'Позвонить',
         'srv_trust_1' => 'Собственная техника (без посредников)',
         'srv_trust_2' => 'Гарантия на выполненные работы',
         'srv_trust_3' => 'Мгновенный ответ по телефону',
@@ -285,7 +285,7 @@ final class SiteDataProvider {
         'srv_bottom_title_em' => 'оптимальное решение',
         'srv_bottom_desc' => 'Прораб отвечает лично. Выезжаем на объект для замеров и озвучиваем точную стоимость.',
         'srv_bottom_btn' => 'Позвонить',
-        'srv_bottom_media' => 'Смотреть технику в работе →',
+        'srv_bottom_media' => 'Смотреть видео →',
 
         // Subpage: Despre
         'despre_badge' => 'Ваш надёжный партнёр на стройке',
@@ -336,7 +336,7 @@ final class SiteDataProvider {
       'open_menu' => 'Deschide meniul de navigare',
       'close_menu' => 'Închide meniul',
       'call_now' => 'Sună acum',
-      'call_direct' => 'Sună direct',
+      'call_direct' => 'Sună acum',
       'mobile_sticky_label' => 'Sună acum',
       'footer_rights' => 'Individual Construct · Chișinău, Republica Moldova',
 
@@ -418,7 +418,7 @@ final class SiteDataProvider {
       'about_stat1_val' => 'Teren & infrastructură',
       'about_stat2_label' => 'Acoperire',
       'about_stat2_val' => 'Chișinău & împrejurimi',
-      'about_more_btn' => 'Află mai multe despre noi',
+      'about_more_btn' => 'Despre noi',
 
       'process_eyebrow' => '— Cum lucrăm',
       'process_title_pre' => 'Patru pași simpli, de la apel la',
@@ -435,8 +435,8 @@ final class SiteDataProvider {
       'call_card_live' => 'Răspundem direct',
       'call_card_eyebrow' => 'Sună direct pe șantier',
       'call_card_desc' => 'Discuți direct cu coordonatorul utilajelor. Îți spunem pe loc ce utilaj se potrivește, disponibilitatea și costul orientativ.',
-      'call_card_btn' => 'Apelează acum',
-      'call_card_copy' => 'Copiază numărul de telefon',
+      'call_card_btn' => 'Sună acum',
+      'call_card_copy' => 'Copiază numărul',
       'call_card_copied' => 'Număr copiat',
       'call_perk_1' => 'Evaluare telefonică în 2 minute fără așteptare',
       'call_perk_2' => 'Utilaje proprii gata de deplasare în',
@@ -446,7 +446,7 @@ final class SiteDataProvider {
       'srv_h1_pre' => 'Servicii de terasament, săpături și',
       'srv_h1_em' => 'amenajări exterioare',
       'srv_lead' => 'Executăm lucrări grele de teren cu utilaje proprii și echipă experimentată în Chișinău și o rază de 40 km. De la decopertare și fundații până la pavaj și asfaltare la cheie.',
-      'srv_hero_cta' => 'Sună pentru consultanță',
+      'srv_hero_cta' => 'Sună acum',
       'srv_trust_1' => 'Utilaje proprii (fără intermediari)',
       'srv_trust_2' => 'Garanție pe execuție',
       'srv_trust_3' => 'Răspuns imediat prin apel telefonic',
@@ -456,8 +456,8 @@ final class SiteDataProvider {
       'srv_bottom_title_pre' => 'Sună-ne acum și stabilim',
       'srv_bottom_title_em' => 'soluția optimă',
       'srv_bottom_desc' => 'Dispecerul și coordonatorul de șantier îți răspund direct. Ne deplasăm la teren pentru măsurători și oferim preț clar.',
-      'srv_bottom_btn' => 'Apelează',
-      'srv_bottom_media' => 'Vezi utilajele în acțiune →',
+      'srv_bottom_btn' => 'Sună acum',
+      'srv_bottom_media' => 'Vezi media →',
 
       'despre_badge' => 'Partenerul tău pe șantier',
       'despre_h1_pre' => 'Pregătim terenul temeinic pentru',
@@ -1132,7 +1132,7 @@ final class SiteDataProvider {
             'Избегаете дорогих переделок в процессе',
             'Понятный график заезда техники',
           ],
-          'cta' => 'Позвонить по оценке',
+          'cta' => 'Узнать стоимость',
           'featured' => FALSE,
         ],
         [
@@ -1155,7 +1155,7 @@ final class SiteDataProvider {
             'Чёткие сроки без простоев между этапами',
             'Сдача чистого участка под заливку бетона',
           ],
-          'cta' => 'Позвонить по работам',
+          'cta' => 'Позвонить',
           'featured' => TRUE,
         ],
         [
@@ -1178,7 +1178,7 @@ final class SiteDataProvider {
             'Короткие сроки за счёт слаженных бригад',
             'Эстетичный и долговечный результат',
           ],
-          'cta' => 'Позвонить по «под ключ»',
+          'cta' => 'Запросить смету',
           'featured' => FALSE,
         ],
       ];
@@ -1204,7 +1204,7 @@ final class SiteDataProvider {
           'Eviți modificările costisitoare la mijlocul lucrării',
           'Documentație gata pentru autorizații',
         ],
-        'cta' => 'Sună pentru proiectare',
+        'cta' => 'Cere estimare',
         'featured' => FALSE,
       ],
       [
@@ -1227,7 +1227,7 @@ final class SiteDataProvider {
           'Termen ferm, fără pauze între etape',
           'Predare zonă curată, pregătită pentru beton',
         ],
-        'cta' => 'Sună pentru execuție',
+        'cta' => 'Sună acum',
         'featured' => TRUE,
       ],
       [
@@ -1250,7 +1250,7 @@ final class SiteDataProvider {
           'Termene scurte — echipe coordonate',
           'Rezultat estetic, gata de fotografiat',
         ],
-        'cta' => 'Sună pentru ofertă la cheie',
+        'cta' => 'Cere ofertă',
         'featured' => FALSE,
       ],
     ];

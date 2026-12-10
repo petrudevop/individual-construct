@@ -737,6 +737,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
   .ic-hero__cta-row > a {
     width: auto;
+    min-width: 200px;
   }
 }
 
@@ -1015,6 +1016,10 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 }
 
 /* Differentiators & Process */
+.ic-package__cta .ic-call-btn {
+  width: 100%;
+}
+
 .ic-feature-box {
   border-radius: 16px;
   border: 1px solid var(--border);
