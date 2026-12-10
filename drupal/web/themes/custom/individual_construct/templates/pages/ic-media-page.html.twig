@@ -152,10 +152,10 @@
       <div class="ic-hero__cta-row" style="justify-content: center;">
         {% include 'individual_construct:call-cta' with {
           phone_href: contact.phone_href,
-          label: ui.call_now ~ ' · ' ~ contact.phone_display,
+          label: ui.call_now,
+          sublabel: contact.phone_display,
           variant: 'hero',
-          source: 'media_bottom_cta',
-          pulse: true
+          source: 'media_bottom_cta'
         } only %}
         <a href="{{ lang_prefix }}/servicii" class="ic-btn-secondary">{{ ui.hero_secondary_btn }} →</a>
       </div>

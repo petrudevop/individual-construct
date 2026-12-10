@@ -22,10 +22,10 @@
       <div class="ic-hero__cta-row">
         {% include 'individual_construct:call-cta' with {
           phone_href: contact.phone_href,
-          label: ui.srv_hero_cta ~ ' · ' ~ contact.phone_display,
+          label: ui.srv_hero_cta,
+          sublabel: contact.phone_display,
           variant: 'hero',
-          source: 'servicii_hero',
-          pulse: true
+          source: 'servicii_hero'
         } only %}
       </div>
 
@@ -100,10 +100,10 @@
     <div class="ic-hero__cta-row" style="justify-content: center;">
       {% include 'individual_construct:call-cta' with {
         phone_href: contact.phone_href,
-        label: ui.srv_bottom_btn ~ ' · ' ~ contact.phone_display,
+        label: ui.srv_bottom_btn,
+        sublabel: contact.phone_display,
         variant: 'hero',
-        source: 'servicii_bottom_cta',
-        pulse: true
+        source: 'servicii_bottom_cta'
       } only %}
       <a href="{{ lang_prefix }}/media" class="ic-btn-secondary">{{ ui.srv_bottom_media }}</a>
     </div>

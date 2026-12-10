@@ -258,7 +258,8 @@
           <div class="ic-package__cta">
             {% include 'individual_construct:call-cta' with {
               phone_href: contact.phone_href,
-              label: pkg.cta ~ ' · ' ~ contact.phone_display,
+              label: pkg.cta,
+              sublabel: contact.phone_display,
               variant: pkg.featured ? 'full' : 'outline',
               source: 'package_' ~ pkg.id
             } only %}
@@ -330,7 +331,8 @@
         </a>
         {% include 'individual_construct:call-cta' with {
           phone_href: contact.phone_href,
-          label: ui.call_now ~ ' · ' ~ contact.phone_display,
+          label: ui.call_now,
+          sublabel: contact.phone_display,
           variant: 'primary',
           source: 'about_section'
         } only %}
@@ -408,7 +410,8 @@
       <div class="ic-call-card__actions">
         {% include 'individual_construct:call-cta' with {
           phone_href: contact.phone_href,
-          label: ui.call_card_btn ~ ' · ' ~ contact.phone_display,
+          label: ui.call_card_btn,
+          sublabel: contact.phone_display,
           variant: 'full',
           source: 'contact_card_primary'
         } only %}

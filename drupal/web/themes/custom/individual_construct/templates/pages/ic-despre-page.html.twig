@@ -65,10 +65,10 @@
       <div class="ic-hero__cta-row ic-mt-8">
         {% include 'individual_construct:call-cta' with {
           phone_href: contact.phone_href,
-          label: ui.call_direct ~ ' · ' ~ contact.phone_display,
+          label: ui.call_direct,
+          sublabel: contact.phone_display,
           variant: 'primary',
-          source: 'despre_story',
-          pulse: true
+          source: 'despre_story'
         } only %}
       </div>
     </div>
@@ -129,10 +129,10 @@
     <div class="ic-hero__cta-row" style="justify-content: center;">
       {% include 'individual_construct:call-cta' with {
         phone_href: contact.phone_href,
-        label: ui.call_now ~ ' · ' ~ contact.phone_display,
+        label: ui.call_now,
+        sublabel: contact.phone_display,
         variant: 'hero',
-        source: 'despre_bottom_cta',
-        pulse: true
+        source: 'despre_bottom_cta'
       } only %}
       <a href="{{ lang_prefix }}/servicii" class="ic-btn-secondary">{{ ui.hero_secondary_btn }} →</a>
     </div>
