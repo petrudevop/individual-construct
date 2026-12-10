@@ -8,7 +8,7 @@
   --fg: #26231e;
   --card: #faf9f6;
   --secondary: #efece6;
-  --muted-fg: #6c665d;
+  --muted-fg: #5c564d;
   --accent: #d47228;
   --accent-hover: #be611d;
   --accent-fg: #ffffff;
@@ -16,7 +16,7 @@
   --border: #dfd9cf;
   --hero-bg: #171512;
   --hero-fg: #faf8f4;
-  --hero-fg-muted: #c2bab0;
+  --hero-fg-muted: #cec6bc;
   --font-display: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: Georgia, "Times New Roman", serif;
@@ -41,6 +41,11 @@ html {
   scroll-behavior: smooth;
 }
 
+::selection {
+  background: rgba(212, 114, 40, 0.22);
+  color: var(--fg);
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -51,19 +56,13 @@ body {
   background-color: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   touch-action: manipulation;
-  /* Space on mobile for the fixed bottom Call Bar */
-  padding-bottom: calc(68px + env(safe-area-inset-bottom));
-}
-
-@media (min-width: 768px) {
-  body {
-    padding-bottom: 0;
-  }
+  padding-bottom: 0;
 }
 
 h1, h2, h3, h4 {
@@ -73,10 +72,12 @@ h1, h2, h3, h4 {
   letter-spacing: -0.02em;
   word-wrap: break-word;
   overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 a {
@@ -100,14 +101,14 @@ button {
   max-width: 80rem;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 @media (min-width: 640px) {
   .ic-container {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
   }
 }
 
@@ -155,8 +156,8 @@ button {
 }
 
 .ic-lead {
-  font-size: 0.9375rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.7;
   color: var(--muted-fg);
   max-width: 42rem;
 }
@@ -184,14 +185,14 @@ button {
 
 /* Sections */
 .ic-section {
-  padding: 3.5rem 0;
+  padding: 4.5rem 0;
   overflow: hidden;
   position: relative;
 }
 
 @media (min-width: 640px) {
   .ic-section {
-    padding: 5.5rem 0;
+    padding: 6.5rem 0;
   }
 }
 
@@ -248,15 +249,16 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
+  min-height: 50px;
   border-radius: 12px;
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   line-height: 1.25;
   text-align: center;
-  padding: 0.85rem 1.25rem;
+  padding: 0.8rem 1.35rem;
   background-color: var(--accent);
   color: var(--accent-fg);
   border: 1px solid transparent;
@@ -284,35 +286,26 @@ button {
 }
 
 .ic-call-btn--hero {
-  padding: 0.95rem 1.5rem;
+  min-height: 54px;
+  padding: 0.85rem 1.5rem;
   font-size: 0.84rem;
 }
 
 .ic-call-btn--compact {
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border-radius: 10px;
-  font-size: 0.82rem;
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.ic-call-btn--compact .ic-call-btn__phone-label {
   display: none;
 }
 
 @media (min-width: 768px) {
   .ic-call-btn--compact {
+    display: inline-flex;
     width: auto;
     height: auto;
+    min-height: 0;
     padding: 0.68rem 1.25rem;
     font-size: 0.85rem;
     border-radius: 10px;
-  }
-
-  .ic-call-btn--compact .ic-call-btn__phone-label {
-    display: inline;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 }
 
@@ -332,7 +325,8 @@ button {
 
 .ic-call-btn--full {
   width: 100%;
-  padding: 0.95rem 1.15rem;
+  min-height: 52px;
+  padding: 0.85rem 1.25rem;
   font-size: 0.84rem;
 }
 
@@ -359,8 +353,9 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 48px;
   border-radius: 12px;
-  padding: 0.9rem 1.5rem;
+  padding: 0.8rem 1.35rem;
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 600;
@@ -466,7 +461,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 .ic-logo {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -533,7 +528,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 .ic-header__actions {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.65rem;
   flex-shrink: 0;
 }
 
@@ -547,8 +542,8 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   border: 0;
   background: transparent;
@@ -588,7 +583,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   align-items: center;
   justify-content: space-between;
   height: 64px;
-  padding: 0 1rem;
+  padding: 0 1.25rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   flex-shrink: 0;
 }
@@ -597,8 +592,8 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.08);
   border: 0;
@@ -611,32 +606,37 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   flex-direction: column;
   justify-content: space-between;
   overflow-y: auto;
-  padding: 1.5rem 1.25rem;
+  padding: 1.75rem 1.5rem;
   overscroll-behavior: contain;
 }
 
 .ic-mobile-nav {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0;
 }
 
 .ic-mobile-nav__link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1rem;
-  border-radius: var(--radius-md);
+  padding: 1.05rem 0.25rem;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.88);
-  transition: background-color 0.15s ease;
+  color: rgba(255, 255, 255, 0.9);
+  transition: color 0.15s ease;
+}
+
+.ic-mobile-nav__link:last-child {
+  border-bottom: 0;
 }
 
 .ic-mobile-nav__link:hover,
 .ic-mobile-nav__link.is-active {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: transparent;
   color: var(--accent);
 }
 
@@ -660,7 +660,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
    ========================================================================== */
 .ic-hero {
   position: relative;
-  min-height: 88vh;
+  min-height: 82svh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -704,21 +704,21 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 .ic-hero__content {
   position: relative;
   z-index: 10;
-  padding-top: 5.5rem;
-  padding-bottom: 2.5rem;
+  padding-top: 6.25rem;
+  padding-bottom: 3rem;
 }
 
 @media (min-width: 640px) {
   .ic-hero__content {
-    padding-top: 8.5rem;
+    padding-top: 8.75rem;
     padding-bottom: 4.5rem;
   }
 }
 
 .ic-hero__subtitle {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   max-width: 38rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--hero-fg-muted);
 }
@@ -731,11 +731,11 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 }
 
 .ic-hero__cta-row {
-  margin-top: 1.6rem;
+  margin-top: 1.85rem;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 0.75rem;
+  gap: 0.8rem;
 }
 
 .ic-hero__cta-row > a {
@@ -756,18 +756,19 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 }
 
 .ic-hero__note {
-  margin-top: 0.75rem;
-  font-size: 0.78rem;
-  color: rgba(250, 248, 244, 0.72);
+  margin-top: 1rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(250, 248, 244, 0.76);
 }
 
 .ic-stats-grid {
   margin-top: 2.5rem;
-  padding-top: 1.5rem;
+  padding-top: 1.75rem;
   border-top: 1px solid rgba(250, 248, 244, 0.16);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.5rem 1.25rem;
 }
 
 @media (min-width: 768px) {
@@ -781,8 +782,9 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 .ic-stat__val {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 640px) {
@@ -805,13 +807,13 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
    ========================================================================== */
 .ic-grid {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.75rem;
 }
 
 .ic-grid--2 { grid-template-columns: 1fr; }
 .ic-grid--3 { grid-template-columns: 1fr; }
 .ic-grid--4 { grid-template-columns: 1fr; }
-.ic-grid--promises { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.ic-grid--promises { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
 
 @media (min-width: 640px) {
   .ic-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
@@ -839,7 +841,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 }
 
 .ic-card {
-  border-radius: var(--radius-lg);
+  border-radius: 16px;
   border: 1px solid var(--border);
   background-color: var(--card);
   overflow: hidden;
@@ -886,19 +888,19 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 }
 
 .ic-card__body {
-  padding: 1.25rem;
+  padding: 1.5rem;
 }
 
 @media (min-width: 640px) {
   .ic-card__body {
-    padding: 1.5rem;
+    padding: 1.65rem;
   }
 }
 
 .ic-card__desc {
-  margin-top: 0.55rem;
-  font-size: 0.875rem;
-  line-height: 1.6;
+  margin-top: 0.65rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
   color: var(--muted-fg);
 }
 
@@ -921,10 +923,10 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 /* Client Columns */
 .ic-client-box {
-  border-radius: var(--radius-lg);
+  border-radius: 16px;
   border: 1px solid var(--border);
   background: rgba(239, 236, 230, 0.55);
-  padding: 1.5rem;
+  padding: 1.75rem;
 }
 
 @media (min-width: 640px) {
@@ -938,7 +940,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   margin: 1.25rem 0 0;
   padding: 0;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.7rem;
 }
 
 @media (min-width: 640px) {
@@ -950,8 +952,9 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 .ic-checklist li {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.875rem;
+  gap: 0.55rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .ic-checklist li::before {
@@ -964,16 +967,16 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 .ic-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.625rem;
   margin-top: 1.75rem;
 }
 
 .ic-chip {
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--radius-sm);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background-color: var(--bg);
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 
@@ -981,10 +984,10 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 .ic-package {
   display: flex;
   flex-direction: column;
-  border-radius: var(--radius-xl);
+  border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--bg);
-  padding: 1.5rem;
+  padding: 1.75rem;
 }
 
 @media (min-width: 640px) {
@@ -999,44 +1002,46 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 .ic-package__ideal {
   margin-top: 1.25rem;
-  padding: 1rem;
+  padding: 1.15rem;
   border-radius: var(--radius-md);
   background: var(--secondary);
 }
 
 .ic-package__list {
   list-style: none;
-  margin: 0.65rem 0 0;
+  margin: 0.75rem 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  font-size: 0.875rem;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .ic-package__list li {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .ic-package__cta {
   margin-top: auto;
-  padding-top: 1.5rem;
+  padding-top: 1.75rem;
 }
 
 /* Differentiators & Process */
 .ic-feature-box {
-  border-radius: var(--radius-lg);
+  border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--card);
-  padding: 1.5rem;
+  padding: 1.75rem;
 }
 
 .ic-process-num {
   font-family: var(--font-display);
   font-size: 2.3rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: rgba(38, 35, 30, 0.2);
   line-height: 1;
 }
@@ -1133,11 +1138,11 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 }
 
 .ic-call-card {
-  border-radius: var(--radius-xl);
-  border: 1px solid rgba(250, 248, 244, 0.16);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  padding: 1.75rem;
-  box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.65);
+  border-radius: 20px;
+  border: 1px solid rgba(250, 248, 244, 0.14);
+  background: rgba(255, 255, 255, 0.035);
+  padding: 2rem 1.5rem;
+  box-shadow: none;
 }
 
 @media (min-width: 640px) {
@@ -1153,6 +1158,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 800;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   color: #ffffff;
   transition: color 0.15s ease;
 }
@@ -1174,13 +1180,14 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.85rem 1.25rem;
+  min-height: 48px;
+  padding: 0.8rem 1.25rem;
   border-radius: 12px;
   border: 1px solid rgba(250, 248, 244, 0.22);
   background: rgba(255, 255, 255, 0.05);
   color: var(--hero-fg);
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1199,8 +1206,9 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  font-size: 0.84rem;
+  gap: 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--hero-fg-muted);
 }
 
@@ -1284,15 +1292,30 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 }
 
 .ic-stories-track {
-  margin-top: 1.75rem;
+  margin-top: 2rem;
+  margin-left: -1.25rem;
+  margin-right: -1.25rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  padding-bottom: 0.75rem;
+  scroll-padding-inline: 1.25rem;
   display: flex;
   gap: 1rem;
   overflow-x: auto;
-  padding-bottom: 0.75rem;
   scroll-snap-type: x mandatory;
   touch-action: pan-x;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+}
+
+@media (min-width: 640px) {
+  .ic-stories-track {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+    scroll-padding-inline: 0;
+  }
 }
 
 .ic-stories-track::-webkit-scrollbar {
@@ -1301,10 +1324,10 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 .ic-story-card {
   position: relative;
-  flex: 0 0 245px;
+  flex: 0 0 228px;
   scroll-snap-align: start;
   cursor: pointer;
-  border-radius: var(--radius-lg);
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--border);
   background: #111;
@@ -1473,11 +1496,11 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 .ic-story-modal__close {
   position: absolute;
-  top: 1.6rem;
+  top: 1.5rem;
   right: 0.85rem;
   z-index: 50;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 9999px;
   border: 0;
   background: rgba(0, 0, 0, 0.55);
@@ -1569,9 +1592,9 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 .ic-story-viewer__header {
   position: absolute;
-  top: 1.6rem;
+  top: 1.5rem;
   left: 0.85rem;
-  right: 3.85rem;
+  right: 4.1rem;
   z-index: 30;
   display: flex;
   align-items: center;
@@ -1617,8 +1640,8 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 }
 
 .ic-story-viewer__mute {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 9999px;
   border: 0;
   background: rgba(0, 0, 0, 0.45);
@@ -1805,6 +1828,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   font-family: var(--font-display);
   font-size: 2.25rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   color: rgba(255, 255, 255, 0.45);
 }
 
@@ -1843,13 +1867,14 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 }
 
 .ic-filter-btn {
+  min-height: 40px;
   padding: 0.5rem 1rem;
   border-radius: 9999px;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1869,7 +1894,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   background-color: var(--hero-bg);
   border-top: 1px solid rgba(250, 248, 244, 0.1);
   color: var(--hero-fg-muted);
-  padding: 2rem 0;
+  padding: 2.5rem 0 max(2.5rem, env(safe-area-inset-bottom));
   overflow: hidden;
 }
 
@@ -1903,17 +1928,29 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   color: #fff;
 }
 
-/* Mobile Sticky Bottom Call Bar (<768px) */
+/* Mobile Contextual Sticky Call Dock (<768px, auto-shows on scroll, hides on #contact) */
 .ic-mobile-callbar {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   z-index: 45;
-  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
-  background: #0d0c0a;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: none;
+  padding: 0.7rem 1.25rem calc(0.7rem + env(safe-area-inset-bottom));
+  background: #11100e;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(100%);
+  pointer-events: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.ic-mobile-callbar.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 @media (min-width: 768px) {
@@ -1922,22 +1959,56 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   }
 }
 
-.ic-mobile-callbar__btn {
+.ic-mobile-callbar__inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  width: 100%;
-  padding: 0.82rem 1rem;
-  border-radius: 12px;
-  background: var(--accent);
-  color: #fff;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ic-mobile-callbar__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.ic-mobile-callbar__num {
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ic-mobile-callbar__meta {
+  font-size: 0.72rem;
+  color: var(--hero-fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ic-mobile-callbar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: auto;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Desktop Floating Call Button (>=768px) */
@@ -2041,10 +2112,11 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.25rem 0.48rem;
+  min-height: 32px;
+  padding: 0.28rem 0.58rem;
   border-radius: 9999px;
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   opacity: 0.72;
@@ -2053,6 +2125,7 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 
 @media (min-width: 768px) {
   .ic-lang-switch__item {
+    min-height: 0;
     padding: 0.36rem 0.65rem;
     font-size: 0.75rem;
   }
@@ -2072,4 +2145,17 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
 .admin-toolbar__logo,
 :is(#extra-specificity-hack, [data-drupal-admin-styles]) .admin-toolbar__logo {
   display: none !important;
+}
+
+/* Disable sticky hover transforms on touch devices */
+@media (hover: none) {
+  .ic-call-btn:hover,
+  .ic-card:hover,
+  .ic-card:hover .ic-card__media img,
+  .ic-story-card:hover,
+  .ic-story-card:hover .ic-story-card__img,
+  .ic-story-card:hover .ic-story-play__btn {
+    transform: none;
+    box-shadow: none;
+  }
 }

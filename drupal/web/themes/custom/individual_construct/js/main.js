@@ -79,23 +79,27 @@
   Drupal.behaviors.icFloatingCall = {
     attach: function (context) {
       once('ic-floating-call', '[data-ic-floating-call]', context).forEach(function (btn) {
-        var visibleScroll = false;
+        var mobileDock = document.querySelector('[data-ic-mobile-callbar]');
         var contactInView = false;
 
         var update = function () {
-          if (visibleScroll && !contactInView) {
+          var scrollY = window.scrollY;
+          if (scrollY > 360 && !contactInView) {
             btn.classList.add('is-visible');
           } else {
             btn.classList.remove('is-visible');
           }
+          if (mobileDock) {
+            if (scrollY > 280 && !contactInView) {
+              mobileDock.classList.add('is-visible');
+            } else {
+              mobileDock.classList.remove('is-visible');
+            }
+          }
         };
 
-        var onScroll = function () {
-          visibleScroll = window.scrollY > 360;
-          update();
-        };
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
+        update();
+        window.addEventListener('scroll', update, { passive: true });
 
         var contactSection = document.getElementById('contact');
         if (contactSection && 'IntersectionObserver' in window) {
@@ -104,7 +108,7 @@
               contactInView = entries[0].isIntersecting;
               update();
             },
-            { threshold: 0.2 }
+            { threshold: 0.15 }
           );
           observer.observe(contactSection);
         }
