@@ -1,0 +1,476 @@
+/* ==========================================================================
+   Individual Construct Admin Theme (ic_admin, subtheme of Claro)
+   Replicates the warm off-white, deep charcoal & ember accent Admin Panel.
+   ========================================================================== */
+
+:root {
+  --ic-bg: #faf9f6;
+  --ic-surface: #ffffff;
+  --ic-secondary: #f4f1eb;
+  --ic-secondary-alt: #efece6;
+  --ic-fg: #26231e;
+  --ic-muted: #6c665d;
+  --ic-border: #dfd9cf;
+  --ic-accent: #d47228;
+  --ic-accent-hover: #be611d;
+  --ic-accent-active: #a35015;
+  --ic-accent-soft: rgba(212, 114, 40, 0.12);
+  --ic-font-display: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --ic-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Override Claro Core Palette */
+  --color-bg: var(--ic-bg);
+  --color-white: var(--ic-surface);
+  --color-text: var(--ic-fg);
+  --color-text-light: var(--ic-muted);
+  --color-fg: var(--ic-fg);
+
+  --color-absolutezero: var(--ic-accent);
+  --color-absolutezero-hover: var(--ic-accent-hover);
+  --color-absolutezero-active: var(--ic-accent-active);
+  --color-blue: var(--ic-accent);
+  --color-blue-600: var(--ic-accent);
+  --color-blue-650: var(--ic-accent-hover);
+  --color-blue-700: var(--ic-accent-active);
+  --color-blue-500: var(--ic-accent);
+  --color-link: var(--ic-accent);
+  --color-link-hover: var(--ic-accent-hover);
+  --color-link-active: var(--ic-accent-active);
+  --color-bgblue-hover: #f7efe7;
+  --color-bgblue-active: #f1e4d6;
+  --color-focus: var(--ic-accent);
+
+  --color-gray: var(--ic-fg);
+  --color-gray-900: #39342d;
+  --color-gray-800: #4d473f;
+  --color-gray-700: var(--ic-muted);
+  --color-gray-200: var(--ic-border);
+  --color-gray-100: var(--ic-secondary-alt);
+  --color-gray-050: var(--ic-secondary);
+  --color-gray-025: #fcfbf8;
+
+  --font-family: var(--ic-font-sans);
+  --base-border-radius: 8px;
+}
+
+/* Hide Drupal Core generic Navigation/Toolbar chrome when using ic_admin */
+.admin-toolbar,
+.admin-toolbar-control-bar,
+.admin-toolbar__displace-placeholder,
+.admin-toolbar-overlay,
+#toolbar-administration {
+  display: none !important;
+}
+
+html,
+body {
+  background-color: var(--ic-bg) !important;
+  color: var(--ic-fg) !important;
+  font-family: var(--ic-font-sans) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.toolbar-fixed,
+body.toolbar-tray-open,
+body.admin-toolbar-expanded {
+  padding-top: 0 !important;
+  padding-inline-start: 0 !important;
+  margin-inline-start: 0 !important;
+}
+
+.dialog-off-canvas-main-canvas {
+  margin-inline-start: 0 !important;
+  padding-inline-start: 0 !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* Top Sticky Header Bar */
+.ic-adm-app {
+  min-height: 100vh;
+  background-color: var(--ic-bg);
+  color: var(--ic-fg);
+}
+
+.ic-adm-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 57px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.25rem;
+  background: rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ic-border);
+}
+
+@media (min-width: 768px) {
+  .ic-adm-topbar {
+    padding: 0 1.75rem;
+  }
+}
+
+.ic-adm-topbar__left,
+.ic-adm-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ic-adm-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ic-fg);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.ic-adm-back-link:hover {
+  color: var(--ic-accent);
+}
+
+.ic-adm-back-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.ic-adm-topbar__brand {
+  font-family: var(--ic-font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ic-fg);
+}
+
+@media (max-width: 639px) {
+  .ic-adm-topbar__brand {
+    display: none;
+  }
+}
+
+.ic-adm-accent-dot {
+  color: var(--ic-accent);
+}
+
+.ic-adm-user-email {
+  font-size: 0.82rem;
+  color: var(--ic-muted);
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .ic-adm-user-email {
+    display: inline-block;
+  }
+}
+
+.ic-adm-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--ic-border);
+  background: var(--ic-surface);
+  color: var(--ic-fg);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.ic-adm-logout-btn:hover {
+  border-color: var(--ic-accent);
+  background: var(--ic-accent-soft);
+  color: var(--ic-accent);
+}
+
+.ic-adm-logout-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/* Mobile Nav Strip (<960px) */
+.ic-adm-mobile-nav {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.65rem 1rem;
+  background: var(--ic-secondary);
+  border-bottom: 1px solid var(--ic-border);
+  scrollbar-width: none;
+}
+
+.ic-adm-mobile-nav::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .ic-adm-mobile-nav {
+    display: none;
+  }
+}
+
+.ic-adm-mobile-nav__link {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ic-muted);
+  text-decoration: none;
+  background: var(--ic-surface);
+  border: 1px solid var(--ic-border);
+  white-space: nowrap;
+}
+
+.ic-adm-mobile-nav__link.is-active {
+  background: var(--ic-accent);
+  border-color: var(--ic-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Two-Column Workspace Shell */
+.ic-adm-shell {
+  display: flex;
+  min-height: calc(100vh - 57px);
+}
+
+.ic-adm-sidebar {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .ic-adm-sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 248px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--ic-border);
+    background: #f6f4ef;
+    padding: 1.5rem 0.9rem;
+  }
+}
+
+.ic-adm-sidebar__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.75rem 1.15rem;
+  font-family: var(--ic-font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ic-fg);
+}
+
+.ic-adm-sidebar__head svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--ic-accent);
+}
+
+.ic-adm-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ic-adm-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.58rem 0.8rem;
+  border-radius: 7px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ic-muted);
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ic-adm-nav-link svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.ic-adm-nav-link:hover {
+  background-color: var(--ic-secondary-alt);
+  color: var(--ic-fg);
+}
+
+.ic-adm-nav-link.is-active {
+  background-color: var(--ic-accent-soft);
+  color: #b85d19;
+  font-weight: 600;
+}
+
+/* Main Content Area */
+.ic-adm-main {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--ic-bg);
+  padding-bottom: 3rem;
+}
+
+.ic-adm-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .ic-adm-container {
+    padding: 0 2rem;
+  }
+}
+
+.ic-adm-content-body {
+  padding-top: 1.25rem;
+}
+
+/* Claro Header, Breadcrumbs & Tabs Overrides */
+.content-header {
+  background-color: var(--ic-bg) !important;
+  border-bottom: 1px solid var(--ic-border);
+  padding: 1.35rem 0 0 !important;
+  margin-bottom: 0.5rem;
+}
+
+.page-title,
+h1.page-title {
+  font-family: var(--ic-font-display) !important;
+  font-size: 1.65rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  color: var(--ic-fg) !important;
+  margin: 0.25rem 0 0.75rem !important;
+}
+
+.breadcrumb__item,
+.breadcrumb__link {
+  color: var(--ic-muted) !important;
+  font-size: 0.8rem;
+}
+
+.breadcrumb__link:hover {
+  color: var(--ic-accent) !important;
+}
+
+.tabs--primary {
+  margin-top: 0.5rem;
+}
+
+.tabs__link {
+  color: var(--ic-muted) !important;
+  font-weight: 500;
+}
+
+.tabs__link:hover {
+  color: var(--ic-fg) !important;
+}
+
+.tabs__link.is-active {
+  color: var(--ic-fg) !important;
+  font-weight: 600;
+}
+
+.tabs__link.is-active::before {
+  border-color: var(--ic-accent) !important;
+}
+
+/* Buttons, Inputs & Tables Overrides */
+.button {
+  border-radius: 7px !important;
+  font-family: var(--ic-font-sans) !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--ic-border) !important;
+  background-color: var(--ic-surface) !important;
+  color: var(--ic-fg) !important;
+  box-shadow: none !important;
+}
+
+.button:hover {
+  background-color: var(--ic-secondary) !important;
+  border-color: #c8bfb1 !important;
+}
+
+.button--primary {
+  background-color: var(--ic-accent) !important;
+  border-color: var(--ic-accent) !important;
+  color: #ffffff !important;
+}
+
+.button--primary:hover {
+  background-color: var(--ic-accent-hover) !important;
+  border-color: var(--ic-accent-hover) !important;
+  color: #ffffff !important;
+}
+
+.form-element,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  border-color: var(--ic-border) !important;
+  border-radius: 7px !important;
+  background-color: var(--ic-surface) !important;
+  color: var(--ic-fg) !important;
+}
+
+.form-element:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ic-accent) !important;
+  box-shadow: 0 0 0 2px rgba(212, 114, 40, 0.2) !important;
+}
+
+table.ic-crm-table,
+.page-content table {
+  width: 100%;
+  background: var(--ic-surface);
+  border: 1px solid var(--ic-border);
+  border-radius: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(38, 35, 30, 0.04);
+}
+
+table.ic-crm-table thead th,
+.page-content table thead th {
+  background: var(--ic-secondary) !important;
+  color: var(--ic-fg) !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--ic-border) !important;
+}
+
+table.ic-crm-table tbody td,
+.page-content table tbody td {
+  border-bottom: 1px solid #ece7de !important;
+}
+
+table.ic-crm-table tbody tr:hover td,
+.page-content table tbody tr:hover td {
+  background-color: #fbf9f5 !important;
+}
+
+.messages {
+  border-radius: 8px;
+}

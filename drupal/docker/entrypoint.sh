@@ -72,10 +72,11 @@ if [[ "$HAS_USERS" == "0" ]]; then
     --account-mail="office@individualconstruct.md" \
     -y
 
-  echo "[ic-docker] Enabling RO/RU languages, ic_site, ic_crm, and individual_construct theme..."
-  vendor/bin/drush en language ic_site ic_crm -y
-  vendor/bin/drush theme:enable individual_construct -y
-  vendor/bin/drush config:set system.theme default individual_construct -y
+  echo "[ic-docker] Enabling RO/RU languages, ic_site, ic_crm, and themes..."
+  vendor/bin/drush.php en language ic_site ic_crm -y
+  vendor/bin/drush.php theme:enable individual_construct ic_admin -y
+  vendor/bin/drush.php config:set system.theme default individual_construct -y
+  vendor/bin/drush.php config:set system.theme admin ic_admin -y
   vendor/bin/drush config:set system.site page.front /acasa -y
   vendor/bin/drush config:set ic_site.settings gtm_id GTM-5NT8BVCZ -y
 

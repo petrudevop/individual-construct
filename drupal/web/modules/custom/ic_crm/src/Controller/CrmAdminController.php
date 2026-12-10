@@ -10,6 +10,8 @@ use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Form\FormBuilderInterface;
 use Drupal\Core\Link;
 use Drupal\Core\Url;
+use Drupal\ic_crm\Form\CrmEventsFilterForm;
+use Drupal\ic_crm\Form\CrmFilterForm;
 use Drupal\ic_crm\Form\VisitorNoteForm;
 use Drupal\ic_crm\Service\CrmTrackerService;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -79,50 +81,8 @@ final class CrmAdminController extends ControllerBase {
       ),
     ];
 
-    // Filter Toolbar + Export CSV link.
-    $exportUrl = Url::fromRoute('ic_crm.export', [], ['query' => array_filter($filters)])->toString();
-    $resetUrl = Url::fromRoute('ic_crm.dashboard')->toString();
-
-    $statusOptions = '<option value="">Toate statusurile</option>';
-    foreach (CrmTrackerService::ALLOWED_STATUSES as $k => $label) {
-      $sel = $filters['status'] === $k ? ' selected' : '';
-      $statusOptions .= '<option value="' . Html::escape($k) . '"' . $sel . '>' . Html::escape($label) . '</option>';
-    }
-
-    $channels = ['Google Ads', 'Facebook / Instagram', 'TikTok', 'Google Organic', 'Referral', 'Direct'];
-    $channelOptions = '<option value="">Toate sursele</option>';
-    foreach ($channels as $ch) {
-      $sel = $filters['channel'] === $ch ? ' selected' : '';
-      $channelOptions .= '<option value="' . Html::escape($ch) . '"' . $sel . '>' . Html::escape($ch) . '</option>';
-    }
-
-    $langOptions = '<option value="">RO + RU</option>'
-      . '<option value="ro"' . ($filters['lang'] === 'ro' ? ' selected' : '') . '>RO</option>'
-      . '<option value="ru"' . ($filters['lang'] === 'ru' ? ' selected' : '') . '>RU</option>';
-
-    $onlyCallsChecked = $filters['only_calls'] ? ' checked' : '';
-
-    $build['filters'] = [
-      '#markup' => sprintf(
-        '<form method="get" class="ic-crm-filters">
-          <input type="text" name="q" value="%s" placeholder="Caută ID (IC-...), UTM, referrer, acțiune..." class="form-text" />
-          <select name="status" class="form-select">%s</select>
-          <select name="channel" class="form-select">%s</select>
-          <select name="lang" class="form-select">%s</select>
-          <label class="ic-crm-check"><input type="checkbox" name="only_calls" value="1"%s /> Doar cu apeluri</label>
-          <button type="submit" class="button button--primary">Filtrează</button>
-          <a href="%s" class="button">Resetează</a>
-          <a href="%s" class="button ic-crm-export-btn">Export CSV</a>
-        </form>',
-        Html::escape($filters['q']),
-        $statusOptions,
-        $channelOptions,
-        $langOptions,
-        $onlyCallsChecked,
-        Html::escape($resetUrl),
-        Html::escape($exportUrl)
-      ),
-    ];
+    // Filter Toolbar + Export CSV link (built via Form API so inputs are never stripped by XSS filter).
+    $build['filters'] = $this->icFormBuilder->getForm(CrmFilterForm::class, $filters);
 
     // Visitors Table.
     $rows = [];
@@ -350,24 +310,7 @@ final class CrmAdminController extends ControllerBase {
       '#cache' => ['max-age' => 0],
     ];
 
-    $typeOptions = '<option value="">Toate acțiunile</option>';
-    foreach (CrmTrackerService::ALLOWED_EVENTS as $evName) {
-      $sel = $eventType === $evName ? ' selected' : '';
-      $typeOptions .= '<option value="' . Html::escape($evName) . '"' . $sel . '>' . Html::escape($evName) . '</option>';
-    }
-
-    $resetUrl = Url::fromRoute('ic_crm.events')->toString();
-    $build['filters'] = [
-      '#markup' => sprintf(
-        '<form method="get" class="ic-crm-filters">
-          <select name="event_type" class="form-select">%s</select>
-          <button type="submit" class="button button--primary">Filtrează acțiuni</button>
-          <a href="%s" class="button">Toate</a>
-        </form>',
-        $typeOptions,
-        Html::escape($resetUrl)
-      ),
-    ];
+    $build['filters'] = $this->icFormBuilder->getForm(CrmEventsFilterForm::class, $eventType);
 
     $rows = [];
     foreach ($result['rows'] as $ev) {

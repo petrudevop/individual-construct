@@ -229,11 +229,12 @@ else
   "$PHP_BIN" vendor/bin/drush.php updb -y
 fi
 
-# 10. Enable bilingual RO/RU, GTM, custom modules & theme
-echo "[..] Activez limbile RO + RU, modulele ic_site & ic_crm și tema individual_construct..."
+# 10. Enable bilingual RO/RU, GTM, custom modules & themes
+echo "[..] Activez limbile RO + RU, modulele ic_site & ic_crm și temele individual_construct / ic_admin..."
 "$PHP_BIN" vendor/bin/drush.php en language ic_site ic_crm -y
-"$PHP_BIN" vendor/bin/drush.php theme:enable individual_construct -y
+"$PHP_BIN" vendor/bin/drush.php theme:enable individual_construct ic_admin -y
 "$PHP_BIN" vendor/bin/drush.php config:set system.theme default individual_construct -y
+"$PHP_BIN" vendor/bin/drush.php config:set system.theme admin ic_admin -y
 "$PHP_BIN" vendor/bin/drush.php config:set system.site page.front /acasa -y
 "$PHP_BIN" vendor/bin/drush.php config:set ic_site.settings gtm_id "$GTM_ID" -y
 

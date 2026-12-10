@@ -1,0 +1,104 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Theme hooks and preprocessors for Individual Construct Admin (ic_admin).
+ */
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function ic_admin_preprocess_page(array &$variables): void {
+  $account = \Drupal::currentUser();
+  $email = '';
+  if ($account->isAuthenticated()) {
+    $email = (string) ($account->getEmail() ?: $account->getDisplayName());
+  }
+
+  $currentPath = \Drupal::service('path.current')->getPath();
+
+  $isCrmDashboard = $currentPath === '/admin/crm' || str_starts_with($currentPath, '/admin/crm/visitor/');
+  $isCrmEvents = $currentPath === '/admin/crm/events';
+  $isIcSettings = $currentPath === '/admin/config/individual-construct';
+  $isFiles = str_starts_with($currentPath, '/admin/content/files');
+  $isContent = str_starts_with($currentPath, '/admin/content') && !$isFiles;
+  $isStructure = str_starts_with($currentPath, '/admin/structure');
+  $isAppearance = str_starts_with($currentPath, '/admin/appearance');
+  $isModules = str_starts_with($currentPath, '/admin/modules');
+  $isPeople = str_starts_with($currentPath, '/admin/people');
+  $isConfig = str_starts_with($currentPath, '/admin/config') && !$isIcSettings;
+  $isReports = str_starts_with($currentPath, '/admin/reports');
+
+  $variables['ic_user_email'] = $email;
+  $variables['ic_current_path'] = $currentPath;
+  $variables['ic_admin_nav'] = [
+    [
+      'label' => 'CRM Vizitatori',
+      'href' => '/admin/crm',
+      'icon_key' => 'users',
+      'active' => $isCrmDashboard,
+    ],
+    [
+      'label' => 'Log Acțiuni',
+      'href' => '/admin/crm/events',
+      'icon_key' => 'activity',
+      'active' => $isCrmEvents,
+    ],
+    [
+      'label' => 'Telefon & GTM',
+      'href' => '/admin/config/individual-construct',
+      'icon_key' => 'phone',
+      'active' => $isIcSettings,
+    ],
+    [
+      'label' => 'Conținut',
+      'href' => '/admin/content',
+      'icon_key' => 'file',
+      'active' => $isContent,
+    ],
+    [
+      'label' => 'Fișiere',
+      'href' => '/admin/content/files',
+      'icon_key' => 'image',
+      'active' => $isFiles,
+    ],
+    [
+      'label' => 'Structură',
+      'href' => '/admin/structure',
+      'icon_key' => 'layers',
+      'active' => $isStructure,
+    ],
+    [
+      'label' => 'Aspect & Teme',
+      'href' => '/admin/appearance',
+      'icon_key' => 'palette',
+      'active' => $isAppearance,
+    ],
+    [
+      'label' => 'Module',
+      'href' => '/admin/modules',
+      'icon_key' => 'puzzle',
+      'active' => $isModules,
+    ],
+    [
+      'label' => 'Utilizatori',
+      'href' => '/admin/people',
+      'icon_key' => 'user-cog',
+      'active' => $isPeople,
+    ],
+    [
+      'label' => 'Configurare',
+      'href' => '/admin/config',
+      'icon_key' => 'settings',
+      'active' => $isConfig,
+    ],
+    [
+      'label' => 'Rapoarte',
+      'href' => '/admin/reports',
+      'icon_key' => 'chart',
+      'active' => $isReports,
+    ],
+  ];
+}
