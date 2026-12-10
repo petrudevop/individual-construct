@@ -83,9 +83,9 @@ mkdir -p "web/sites/default/files" "config/sync"
 chmod 775 "web/sites/default/files" "config/sync"
 
 echo "[..] Rulez actualizările de schemă și reconstruiesc cache-ul..."
-"$PHP_BIN" vendor/bin/drush updb -y
-"$PHP_BIN" vendor/bin/drush en language ic_site ic_crm -y
-"$PHP_BIN" vendor/bin/drush cr
-"$PHP_BIN" vendor/bin/drush status --fields=drupal-version,db-status,theme,bootstrap
+"$PHP_BIN" vendor/bin/drush.php updb -y
+"$PHP_BIN" vendor/bin/drush.php en language ic_site ic_crm -y
+"$PHP_BIN" vendor/bin/drush.php cr
+"$PHP_BIN" vendor/bin/drush.php status --fields=drupal-version,db-status,theme,bootstrap
 
 echo "[OK] Deploy Drupal 11 finalizat cu succes!"

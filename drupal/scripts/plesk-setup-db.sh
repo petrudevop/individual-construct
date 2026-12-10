@@ -139,7 +139,7 @@ echo "[OK] Conexiune MySQL/MariaDB reușită!"
 
 # 6. Install Composer packages if Drush is missing
 cd "$DRUPAL_DIR"
-if [[ ! -x "vendor/bin/drush" || ! -d "web/core" ]]; then
+if [[ ! -f "vendor/bin/drush.php" || ! -d "web/core" ]]; then
   echo "[..] Instalez dependențele Drupal 11 (composer install --no-dev)..."
   run_composer install --no-dev --optimize-autoloader --no-interaction
 fi
@@ -217,7 +217,7 @@ HAS_USERS="$("$PHP_BIN" -r '
 
 if [[ "$HAS_USERS" == "0" ]]; then
   echo "[..] Baza de date este goală. Instalez Drupal 11 (profil standard)..."
-  "$PHP_BIN" vendor/bin/drush site:install standard \
+  "$PHP_BIN" vendor/bin/drush.php site:install standard \
     --site-name="Individual Construct" \
     --site-mail="$ADMIN_EMAIL" \
     --account-name="$ADMIN_USER" \
@@ -226,18 +226,18 @@ if [[ "$HAS_USERS" == "0" ]]; then
     -y
 else
   echo "[OK] Drupal este deja instalat în această bază de date. Rulez updb..."
-  "$PHP_BIN" vendor/bin/drush updb -y
+  "$PHP_BIN" vendor/bin/drush.php updb -y
 fi
 
 # 10. Enable bilingual RO/RU, GTM, custom modules & theme
 echo "[..] Activez limbile RO + RU, modulele ic_site & ic_crm și tema individual_construct..."
-"$PHP_BIN" vendor/bin/drush en language ic_site ic_crm -y
-"$PHP_BIN" vendor/bin/drush theme:enable individual_construct -y
-"$PHP_BIN" vendor/bin/drush config:set system.theme default individual_construct -y
-"$PHP_BIN" vendor/bin/drush config:set system.site page.front /acasa -y
-"$PHP_BIN" vendor/bin/drush config:set ic_site.settings gtm_id "$GTM_ID" -y
+"$PHP_BIN" vendor/bin/drush.php en language ic_site ic_crm -y
+"$PHP_BIN" vendor/bin/drush.php theme:enable individual_construct -y
+"$PHP_BIN" vendor/bin/drush.php config:set system.theme default individual_construct -y
+"$PHP_BIN" vendor/bin/drush.php config:set system.site page.front /acasa -y
+"$PHP_BIN" vendor/bin/drush.php config:set ic_site.settings gtm_id "$GTM_ID" -y
 
-"$PHP_BIN" vendor/bin/drush php:eval '
+"$PHP_BIN" vendor/bin/drush.php php:eval '
 foreach (["ro", "ru"] as $code) {
   if (!\Drupal\language\Entity\ConfigurableLanguage::load($code)) {
     \Drupal\language\Entity\ConfigurableLanguage::createFromLangcode($code)->save();
@@ -254,7 +254,7 @@ $cf->getEditable("language.types")
   ->save();
 '
 
-"$PHP_BIN" vendor/bin/drush cr
+"$PHP_BIN" vendor/bin/drush.php cr
 
 echo ""
 echo "============================================================"
