@@ -154,7 +154,7 @@ fi
 
 chmod u+w "web/sites/default" "web/sites/default/settings.php"
 
-if ! grep -qE "^[^#]*settings\.local\.php" "web/sites/default/settings.php"; then
+if ! grep -qE "^[[:space:]]*include[[:space:]].*settings\.local\.php" "web/sites/default/settings.php"; then
   cat >> "web/sites/default/settings.php" <<'PHP_EOF'
 
 if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
@@ -238,10 +238,9 @@ echo "[..] Activez limbile RO + RU, modulele ic_site & ic_crm și tema individua
 "$PHP_BIN" vendor/bin/drush config:set ic_site.settings gtm_id "$GTM_ID" -y
 
 "$PHP_BIN" vendor/bin/drush php:eval '
-use Drupal\language\Entity\ConfigurableLanguage;
 foreach (["ro", "ru"] as $code) {
-  if (!ConfigurableLanguage::load($code)) {
-    ConfigurableLanguage::createFromLangcode($code)->save();
+  if (!\Drupal\language\Entity\ConfigurableLanguage::load($code)) {
+    \Drupal\language\Entity\ConfigurableLanguage::createFromLangcode($code)->save();
   }
 }
 $cf = \Drupal::configFactory();

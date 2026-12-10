@@ -1,0 +1,46 @@
+name: individual-construct-drupal
+
+services:
+  db:
+    image: mariadb:11.4
+    container_name: individual-drupal-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DRUPAL_DB_NAME:-individual_drupal}
+      MARIADB_USER: ${DRUPAL_DB_USER:-drupal}
+      MARIADB_PASSWORD: ${DRUPAL_DB_PASSWORD:-drupal_pass}
+      MARIADB_ROOT_PASSWORD: ${DRUPAL_DB_ROOT_PASSWORD:-root_pass_local}
+    volumes:
+      - individual_drupal_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  web:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    container_name: individual-drupal-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8108:80"
+    environment:
+      DRUPAL_DOCKER: "1"
+      DRUPAL_DB_HOST: db
+      DRUPAL_DB_PORT: "3306"
+      DRUPAL_DB_NAME: ${DRUPAL_DB_NAME:-individual_drupal}
+      DRUPAL_DB_USER: ${DRUPAL_DB_USER:-drupal}
+      DRUPAL_DB_PASSWORD: ${DRUPAL_DB_PASSWORD:-drupal_pass}
+    volumes:
+      - ./:/var/www/html
+      - ./docker/settings.docker.php:/etc/ic-drupal/settings.docker.php:ro
+      - individual_drupal_files:/var/www/html/web/sites/default/files
+
+volumes:
+  individual_drupal_db_data:
+  individual_drupal_files:
