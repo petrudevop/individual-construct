@@ -235,6 +235,7 @@ echo "[..] Activez limbile RO + RU, modulele ic_site & ic_crm și temele individ
 "$PHP_BIN" vendor/bin/drush.php theme:enable individual_construct ic_admin -y
 "$PHP_BIN" vendor/bin/drush.php config:set system.theme default individual_construct -y
 "$PHP_BIN" vendor/bin/drush.php config:set system.theme admin ic_admin -y
+"$PHP_BIN" vendor/bin/drush.php config:set navigation.settings logo.provider hide -y 2>/dev/null || true
 "$PHP_BIN" vendor/bin/drush.php config:set system.site page.front /acasa -y
 "$PHP_BIN" vendor/bin/drush.php config:set ic_site.settings gtm_id "$GTM_ID" -y
 

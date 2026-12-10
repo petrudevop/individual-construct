@@ -1945,3 +1945,9 @@ body.toolbar-fixed.toolbar-tray-open.toolbar-horizontal .ic-header {
   color: #ffffff;
   opacity: 1;
 }
+
+/* Hide Drupal core drop logo in Navigation sidebar when logged in */
+.admin-toolbar__logo,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .admin-toolbar__logo {
+  display: none !important;
+}

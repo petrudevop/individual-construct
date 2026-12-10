@@ -77,6 +77,7 @@ if [[ "$HAS_USERS" == "0" ]]; then
   vendor/bin/drush.php theme:enable individual_construct ic_admin -y
   vendor/bin/drush.php config:set system.theme default individual_construct -y
   vendor/bin/drush.php config:set system.theme admin ic_admin -y
+  vendor/bin/drush.php config:set navigation.settings logo.provider hide -y 2>/dev/null || true
   vendor/bin/drush config:set system.site page.front /acasa -y
   vendor/bin/drush config:set ic_site.settings gtm_id GTM-5NT8BVCZ -y
 

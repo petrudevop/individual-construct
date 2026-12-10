@@ -55,6 +55,9 @@
 
 /* Hide Drupal Core generic Navigation/Toolbar chrome when using ic_admin */
 .admin-toolbar,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]).admin-toolbar,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]) .admin-toolbar__logo,
+.admin-toolbar__logo,
 .admin-toolbar-control-bar,
 .admin-toolbar__displace-placeholder,
 .admin-toolbar-overlay,
@@ -79,7 +82,8 @@ body.admin-toolbar-expanded {
   margin-inline-start: 0 !important;
 }
 
-.dialog-off-canvas-main-canvas {
+.dialog-off-canvas-main-canvas,
+:is(#extra-specificity-hack, [data-drupal-admin-styles]).admin-toolbar ~ .dialog-off-canvas-main-canvas {
   margin-inline-start: 0 !important;
   padding-inline-start: 0 !important;
   margin-left: 0 !important;

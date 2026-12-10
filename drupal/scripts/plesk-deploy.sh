@@ -87,6 +87,7 @@ echo "[..] Rulez actualizările de schemă și reconstruiesc cache-ul..."
 "$PHP_BIN" vendor/bin/drush.php en language ic_site ic_crm -y
 "$PHP_BIN" vendor/bin/drush.php theme:enable ic_admin -y
 "$PHP_BIN" vendor/bin/drush.php config:set system.theme admin ic_admin -y
+"$PHP_BIN" vendor/bin/drush.php config:set navigation.settings logo.provider hide -y 2>/dev/null || true
 "$PHP_BIN" vendor/bin/drush.php cr
 "$PHP_BIN" vendor/bin/drush.php status --fields=drupal-version,db-status,theme,bootstrap
 

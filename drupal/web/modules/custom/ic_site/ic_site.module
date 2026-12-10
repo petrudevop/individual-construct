@@ -60,3 +60,37 @@ function ic_site_theme(): array {
     ],
   ];
 }
+
+/**
+ * Implements hook_page_attachments_alter().
+ *
+ * Removes Drupal core default favicon.ico + meta Generator and replaces them
+ * with the Individual Construct SVG favicon on both frontend and backend.
+ */
+function ic_site_page_attachments_alter(array &$attachments): void {
+  if (!empty($attachments['#attached']['html_head'])) {
+    foreach ($attachments['#attached']['html_head'] as $key => $item) {
+      if (isset($item[1]) && $item[1] === 'system_meta_generator') {
+        unset($attachments['#attached']['html_head'][$key]);
+      }
+    }
+  }
+
+  if (!empty($attachments['#attached']['html_head_link'])) {
+    foreach ($attachments['#attached']['html_head_link'] as $key => $item) {
+      $rel = $item[0]['rel'] ?? '';
+      if ($rel === 'icon' || $rel === 'shortcut icon') {
+        unset($attachments['#attached']['html_head_link'][$key]);
+      }
+    }
+  }
+
+  $attachments['#attached']['html_head_link'][] = [
+    [
+      'rel' => 'icon',
+      'type' => 'image/svg+xml',
+      'href' => '/themes/custom/individual_construct/favicon.svg',
+    ],
+    TRUE,
+  ];
+}
